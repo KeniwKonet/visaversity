@@ -21,7 +21,7 @@ export default function CertificateScreen(props) {
   const v = new Logic(state, setState, props).renderVals();
   return (
     <>
-      <div style={{ "width": "1123px", "height": "794px", "boxSizing": "border-box", "position": "relative", "overflow": "hidden", "background": "#FDFDFA", "color": "#0B1A4D", "fontFamily": "'Outfit', sans-serif", "padding": "28px" }}>
+      <div className="cert" style={{ "width": "1123px", "height": "794px", "boxSizing": "border-box", "position": "relative", "overflow": "hidden", "background": "#FDFDFA", "color": "#0B1A4D", "fontFamily": "'Outfit', sans-serif", "padding": "28px" }}>
         <div style={{ "position": "absolute", "inset": "0", "background": "radial-gradient(120% 80% at 100% 0%, rgba(44,203,245,.14), transparent 55%), radial-gradient(90% 70% at 0% 100%, rgba(37,91,217,.12), transparent 60%)" }}></div>
         <div style={{ "position": "relative", "height": "100%", "border": "2px solid #0B1A4D", "borderRadius": "18px", "padding": "44px 56px", "display": "flex", "flexDirection": "column", "justifyContent": "space-between" }}>
           <svg aria-hidden="true" width="620" height="200" viewBox="0 0 620 200" style={{ "position": "absolute", "right": "30px", "top": "40px", "opacity": ".16" }}>

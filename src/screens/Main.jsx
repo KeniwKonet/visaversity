@@ -106,6 +106,43 @@ export default function MainScreen(props) {
               <Link className="cab-btn" href="/login" style={{ "background": "#0C0D12", "color": "#FDFDFB" }}>
                 Start learning
               </Link>
+              <div className="cab-menu">
+                <details className="mnav">
+                  <summary className="themebtn" aria-label="Menu">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <path d="M4 7h16M4 12h16M4 17h16"></path>
+                    </svg>
+                  </summary>
+                  <nav className="mnav-panel" aria-label="Mobile">
+                    <Link className="navlink" href="/" aria-current="page">
+                      Home
+                    </Link>
+                    <Link className="navlink" href="/courses">
+                      Courses
+                    </Link>
+                    <Link className="navlink" href="/about">
+                      About
+                    </Link>
+                    <Link className="navlink" href="/blog">
+                      Blog
+                    </Link>
+                    <Link className="navlink" href="/verify">
+                      Verify
+                    </Link>
+                    <Link className="navlink" href="/contact">
+                      Contact
+                    </Link>
+                    <div className="mnav-cta">
+                      <Link className="btn btn-ghost" href="/login">
+                        Log in
+                      </Link>
+                      <Link className="btn btn-cyan" href="/login">
+                        Start learning
+                      </Link>
+                    </div>
+                  </nav>
+                </details>
+              </div>
             </div>
           </header>
           <div className="win">
@@ -1205,7 +1242,7 @@ export default function MainScreen(props) {
               <div className="claim-track">
                 <div className="bag">
                   <span className="ltag" aria-hidden="true">
-                    /_blob/619795aaf3e83dc610890dccea4823b3 · 12 WKS
+                    EMPOWER · 12 WKS
                   </span>
                   <img src="/assets/varsity-dreams.jpg" alt="Flyer: Empower your dreams in 12 weeks" />
                 </div>
@@ -1243,7 +1280,7 @@ export default function MainScreen(props) {
                 </div>
                 <div className="bag" aria-hidden="true">
                   <span className="ltag" aria-hidden="true">
-                    /_blob/619795aaf3e83dc610890dccea4823b3 · 12 WKS
+                    EMPOWER · 12 WKS
                   </span>
                   <img src="/assets/varsity-dreams.jpg" alt="" />
                 </div>

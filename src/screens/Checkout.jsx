@@ -95,11 +95,59 @@ export default function CheckoutScreen(props) {
                 Start learning
               </Link>
             </div>
-            <Link className="mob themebtn" href="/courses" aria-label="Menu">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M4 7h16M4 12h16M4 17h16"></path>
-              </svg>
-            </Link>
+            <div className="mob" style={{ "gap": "8px", "alignItems": "center" }}>
+              <button type="button" className="themebtn" aria-label={v.themeLabel} onClick={v.toggleTheme}>
+                {v.isLight ? (
+                  <>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path>
+                    </svg>
+                  </>
+                ) : null}
+                {v.isDark ? (
+                  <>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                      <path d="M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10zM12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"></path>
+                    </svg>
+                  </>
+                ) : null}
+              </button>
+              <details className="mnav">
+                <summary className="themebtn" aria-label="Menu">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M4 7h16M4 12h16M4 17h16"></path>
+                  </svg>
+                </summary>
+                <nav className="mnav-panel" aria-label="Mobile">
+                  <Link className="navlink" href="/">
+                    Home
+                  </Link>
+                  <Link className="navlink" href="/courses">
+                    Courses
+                  </Link>
+                  <Link className="navlink" href="/about">
+                    About
+                  </Link>
+                  <Link className="navlink" href="/blog">
+                    Blog
+                  </Link>
+                  <Link className="navlink" href="/verify">
+                    Verify
+                  </Link>
+                  <Link className="navlink" href="/contact">
+                    Contact
+                  </Link>
+                  <div className="mnav-cta">
+                    <Link className="btn btn-ghost" href="/login">
+                      Log in
+                    </Link>
+                    <Link className="btn btn-cyan" href="/login">
+                      Start learning
+                    </Link>
+                  </div>
+                </nav>
+              </details>
+            </div>
           </header>
           <div className="wrap" style={{ "position": "relative", "zIndex": "4", "paddingTop": "48px", "display": "flex", "flexDirection": "column", "gap": "14px" }}>
             <span className="mono" style={{ "color": "var(--ink)" }}>
@@ -123,7 +171,7 @@ export default function CheckoutScreen(props) {
                 <img src="/assets/pof-ebook.jpg" alt="Cover: Understanding How Proof of Fund Works" style={{ "width": "96px", "height": "128px", "objectFit": "cover", "borderRadius": "10px" }} />
                 <div style={{ "flex": "1 1 260px", "display": "flex", "flexDirection": "column", "gap": "6px" }}>
                   <span className="mono" style={{ "color": "#FD6886" }}>
-                    /_blob/af6cc505a1c5f4b945e355c2939ec030-102 · Proof of funds · Beginner
+                    POF-102 · Proof of funds · Beginner
                   </span>
                   <span className="h" style={{ "fontSize": "26px" }}>
                     How Proof of Fund Works – Masterclass

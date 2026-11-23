@@ -1,0 +1,268 @@
+"use client";
+
+import { Fragment, useState } from 'react';
+import Link from 'next/link';
+
+// Screen converted from the TutorQuiz design. State and derived values mirror the design's logic.
+const INITIAL_STATE = {"theme": "light"};
+
+class Logic {
+  constructor(state, setState, props) {
+    this.state = state;
+    this.setState = setState;
+    this.props = props || {};
+  }
+
+  
+  renderVals() {
+    const s = this.state;
+    const v = (() => {
+    const Q = [["Which bank statement pattern is most likely to support a visitor visa application?", ["A large, recent deposit right before applying", "Steady income and balance over several months", "A balance shown only on the day you apply", "Funds held in a friend’s account"], 1], ["What should a sponsor letter include?", ["Only the sponsor’s signature", "Relationship, commitment and the sponsor’s financial documents", "A photo of the sponsor", "Nothing: letters are optional everywhere"], 1]];
+    return { qs: Q.map(([t, os, c], i) => ({ n: i + 1, id: 'qq' + i, t, pts: 1, opts: os.map((o, j) => ({ t: o, ring: j === c ? '#2CCBF5' : 'var(--line)', fill: j === c ? '#2CCBF5' : 'transparent', label: j === c ? 'Correct answer' : 'Incorrect answer' })) })) };
+    })();
+    const light = (s.theme || 'light') === 'light';
+    return Object.assign(v, { theme: light ? 'light' : 'dark', isLight: light, isDark: !light, themeLabel: light ? 'Switch to dark mode' : 'Switch to light mode', toggleTheme: () => this.setState({ theme: light ? 'dark' : 'light' }) });
+  }
+}
+
+export default function TutorQuizScreen(props) {
+  const [state, setRaw] = useState(INITIAL_STATE);
+  const setState = (patch) => setRaw((s) => ({ ...s, ...(typeof patch === 'function' ? patch(s) : patch) }));
+  const v = new Logic(state, setState, props).renderVals();
+  return (
+    <>
+      <div className="th" data-theme={v.theme} style={{ "width": "100%", "overflowX": "hidden", "background": "var(--bg)", "color": "var(--fg)", "minHeight": "100vh" }}>
+        <div className="app" style={{ "--rc": "#F5B82C" }}>
+          <header className="topbar">
+            <Link className="brandpill" href="/">
+              <img className="logo-d" src="/assets/varsity-logo-white.png" alt="Flymatas Aviation Varsity" style={{ "height": "36px", "width": "auto" }} />
+              <img className="logo-l" src="/assets/varsity-logo-color.png" alt="Flymatas Aviation Varsity" style={{ "height": "36px", "width": "auto" }} />
+            </Link>
+            <nav className="pillnav" aria-label="Tutor studio navigation">
+              <Link href="/tutor">
+                <span className="nd" aria-hidden="true"></span>
+                Overview
+              </Link>
+              <Link href="/tutor/builder">
+                <span className="nd" aria-hidden="true"></span>
+                Course builder
+              </Link>
+              <Link href="/tutor/quizzes" aria-current="page">
+                <span className="nd" aria-hidden="true"></span>
+                Quiz builder
+              </Link>
+              <Link href="/tutor/students">
+                <span className="nd" aria-hidden="true"></span>
+                Students
+              </Link>
+              <Link href="/tutor/earnings">
+                <span className="nd" aria-hidden="true"></span>
+                Earnings
+              </Link>
+              <Link href="/instructor">
+                <span className="nd" aria-hidden="true"></span>
+                Public profile
+              </Link>
+            </nav>
+            <button type="button" className="circ" aria-label={v.themeLabel} onClick={v.toggleTheme}>
+              {v.isLight ? (
+                <>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path>
+                  </svg>
+                </>
+              ) : null}
+              {v.isDark ? (
+                <>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                    <path d="M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10zM12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"></path>
+                  </svg>
+                </>
+              ) : null}
+            </button>
+            {" "}
+            <button type="button" className="circ" aria-label="Search">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM21 21l-4.3-4.3"></path>
+              </svg>
+            </button>
+            {" "}
+            <button type="button" className="circ" aria-label="Notifications" style={{ "position": "relative" }}>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0"></path>
+              </svg>
+              <span aria-hidden="true" style={{ "position": "absolute", "top": "12px", "right": "13px", "width": "8px", "height": "8px", "borderRadius": "50%", "background": "#FD6886" }}></span>
+            </button>
+            <div className="who">
+              <span style={{ "fontSize": "13px", "lineHeight": "1.25" }}>
+                <strong style={{ "display": "block" }}>
+                  [User name]
+                </strong>
+                <span className="muted">
+                  Tutor studio
+                </span>
+              </span>
+              <span style={{ "width": "44px", "height": "44px", "borderRadius": "50%", "background": "#F5B82C", "color": "#0C0D11", "display": "grid", "placeItems": "center", "font": "700 14px 'Outfit', sans-serif" }}>
+                AV
+              </span>
+            </div>
+          </header>
+          <div className="headrow">
+            <div style={{ "display": "flex", "gap": "16px", "alignItems": "center", "minWidth": "0" }}>
+              <Link className="circ" href="/" aria-label="Back to the Varsity site">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M19 12H5M11 6l-6 6 6 6"></path>
+                </svg>
+              </Link>
+              <div style={{ "minWidth": "0" }}>
+                <span className="muted" style={{ "fontSize": "14px" }}>
+                  VIS-101 · Module 3
+                </span>
+                <h1 className="ttl">
+                  Quiz builder
+                </h1>
+              </div>
+            </div>
+            <div className="stats" aria-label="Summary">
+              <div className="stat">
+                <b>
+                  198
+                </b>
+                <span>
+                  <em>
+                    +12
+                  </em>
+                  students
+                  <br />
+                  enrolled
+                </span>
+              </div>
+              <div className="stat">
+                <b>
+                  4.8
+                </b>
+                <span>
+                  average
+                  <br />
+                  rating
+                </span>
+              </div>
+              <div className="stat">
+                <b>
+                  7
+                </b>
+                <span>
+                  to
+                  <br />
+                  grade
+                </span>
+              </div>
+            </div>
+          </div>
+          <div style={{ "display": "flex", "justifyContent": "space-between", "alignItems": "center", "gap": "12px", "flexWrap": "wrap", "marginBottom": "-6px" }}>
+            <span className="muted" style={{ "fontSize": "12px", "border": "1px dashed var(--line)", "padding": "6px 12px", "borderRadius": "999px" }}>
+              Example data
+            </span>
+            <div style={{ "display": "flex", "gap": "10px", "alignItems": "center", "flexWrap": "wrap" }}>
+              <Link className="btn btn-ghost btn-sm" href="/learn/quiz">
+                Preview as student
+              </Link>
+            </div>
+          </div>
+          <div className="content">
+            <div className="two">
+              <div className="main" style={{ "display": "flex", "flexDirection": "column", "gap": "16px" }}>
+                {(v.qs || []).map((q, __i8) => (
+                  <Fragment key={__i8}>
+                    <div className="panel" style={{ "padding": "22px", "display": "flex", "flexDirection": "column", "gap": "12px" }}>
+                      <div style={{ "display": "flex", "justifyContent": "space-between", "alignItems": "center" }}>
+                        <span className="mono" style={{ "color": "var(--ink)" }}>
+                          {"Question "}{q.n}{" · Multiple choice"}
+                        </span>
+                        <span className="mono muted">
+                          {q.pts}{" point"}
+                        </span>
+                      </div>
+                      <label className="lbl" htmlFor={q.id} style={{ "margin": "0" }}>
+                        Question text
+                      </label>
+                      <input id={q.id} className="input" type="text" defaultValue={q.t} />
+                      {(q.opts || []).map((o, __i11) => (
+                        <Fragment key={__i11}>
+                          <div style={{ "display": "flex", "alignItems": "center", "gap": "10px" }}>
+                            <span aria-label={o.label} style={{ "width": "26px", "height": "26px", "borderRadius": "50%", "border": `2px solid ${o.ring}`, "display": "grid", "placeItems": "center", "flex": "0 0 auto" }}>
+                              <span style={{ "width": "12px", "height": "12px", "borderRadius": "50%", "background": o.fill }}></span>
+                            </span>
+                            <input className="input" type="text" defaultValue={o.t} aria-label="Answer option" style={{ "minHeight": "42px" }} />
+                          </div>
+                        </Fragment>
+                      ))}
+                    </div>
+                  </Fragment>
+                ))}
+                <button type="button" className="btn btn-ghost" style={{ "alignSelf": "flex-start" }}>
+                  Add question
+                </button>
+              </div>
+              <aside className="side panel" style={{ "padding": "22px", "display": "flex", "flexDirection": "column", "gap": "14px" }}>
+                <h2 className="h" style={{ "fontSize": "22px" }}>
+                  Quiz settings
+                </h2>
+                <div>
+                  <label className="lbl" htmlFor="qs-n">
+                    Quiz title
+                  </label>
+                  <input id="qs-n" className="input" type="text" defaultValue="Module 3 check: Proof of funds" />
+                </div>
+                <div className="g2" style={{ "gap": "12px" }}>
+                  <div>
+                    <label className="lbl" htmlFor="qs-p">
+                      Pass mark
+                    </label>
+                    <input id="qs-p" className="input" type="text" defaultValue="70%" />
+                  </div>
+                  <div>
+                    <label className="lbl" htmlFor="qs-t">
+                      Time limit
+                    </label>
+                    <input id="qs-t" className="input" type="text" defaultValue="15 min" />
+                  </div>
+                </div>
+                <div>
+                  <label className="lbl" htmlFor="qs-a">
+                    Attempts allowed
+                  </label>
+                  <select id="qs-a" className="input">
+                    <option>
+                      2
+                    </option>
+                    <option>
+                      1
+                    </option>
+                    <option>
+                      3
+                    </option>
+                    <option>
+                      Unlimited
+                    </option>
+                  </select>
+                </div>
+                <label style={{ "display": "flex", "justifyContent": "space-between", "alignItems": "center", "minHeight": "44px" }}>
+                  Shuffle questions
+                  <input type="checkbox" defaultChecked style={{ "width": "22px", "height": "22px", "accentColor": "#2CCBF5" }} />
+                </label>
+                <label style={{ "display": "flex", "justifyContent": "space-between", "alignItems": "center", "minHeight": "44px" }}>
+                  Show answers after submit
+                  <input type="checkbox" style={{ "width": "22px", "height": "22px", "accentColor": "#2CCBF5" }} />
+                </label>
+                <button type="button" className="btn btn-cyan">
+                  Save quiz
+                </button>
+              </aside>
+            </div>
+          </div>
+        </div>
+      </div>
+    </>
+  );
+}

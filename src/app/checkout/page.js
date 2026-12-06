@@ -4,6 +4,7 @@ import { getCourse, ngn, usd } from '@/lib/catalog';
 import { getSession } from '@/lib/session';
 import { hasSupabase } from '@/lib/config';
 
+export const dynamic = "force-dynamic";
 export const metadata = { title: "Checkout" };
 
 export default async function Page({ searchParams }) {

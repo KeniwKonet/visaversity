@@ -4,6 +4,7 @@ import { createPublicClient } from '@/lib/supabase/server';
 import { getSession } from '@/lib/session';
 import { hasSupabase } from '@/lib/config';
 
+export const dynamic = "force-dynamic";
 export const metadata = { title: "Certificate" };
 
 const longDate = (d) => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });

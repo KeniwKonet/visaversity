@@ -191,6 +191,8 @@ export default function AdminSettingsScreen(props) {
             <div style={{ "display": "flex", "gap": "10px", "alignItems": "center", "flexWrap": "wrap" }}></div>
           </div>
           <div className="content">
+            {props.live ? props.live : (
+            <>
             <div role="tablist" className="chips">
               {(v.tabs || []).map((t, __i7) => (
                 <Fragment key={__i7}>
@@ -401,6 +403,8 @@ export default function AdminSettingsScreen(props) {
                 </div>
               </>
             ) : null}
+                      </>
+            )}
           </div>
         </div>
       </div>

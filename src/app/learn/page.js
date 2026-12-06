@@ -4,6 +4,7 @@ import { area, ANY } from '@/lib/me';
 import { lessonView, embedFor } from '@/lib/learn';
 import { myCourses } from '@/lib/student';
 
+export const dynamic = "force-dynamic";
 export const metadata = { title: "Lesson" };
 
 export default async function Page({ searchParams }) {

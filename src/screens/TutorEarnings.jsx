@@ -190,6 +190,8 @@ export default function TutorEarningsScreen(props) {
             <div style={{ "display": "flex", "gap": "10px", "alignItems": "center", "flexWrap": "wrap" }}></div>
           </div>
           <div className="content">
+            {props.live ? props.live : (
+            <>
             <div className="g4">
               <div className="notch-wrap">
                 <div className="kpi-card notch hi">
@@ -343,6 +345,8 @@ export default function TutorEarningsScreen(props) {
                 </button>
               </form>
             </div>
+                      </>
+            )}
           </div>
         </div>
       </div>

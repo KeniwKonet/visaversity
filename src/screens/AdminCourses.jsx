@@ -196,6 +196,8 @@ export default function AdminCoursesScreen(props) {
             </div>
           </div>
           <div className="content">
+            {props.live ? props.live : (
+            <>
             <div role="tablist" className="chips">
               {(v.tabs || []).map((t, __i7) => (
                 <Fragment key={__i7}>
@@ -334,6 +336,8 @@ export default function AdminCoursesScreen(props) {
                 </table>
               </div>
             </div>
+                      </>
+            )}
           </div>
         </div>
       </div>

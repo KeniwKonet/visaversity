@@ -506,3 +506,20 @@ returns int language sql stable security definer set search_path = public as $$
      and (max_uses is null or used_count < max_uses)
 $$;
 revoke execute on function public.check_coupon(text) from anon;
+
+-- Tutor earnings: paid sales of the tutor's own courses (no buyer contact details).
+create or replace function public.tutor_sales()
+returns table (sold_at timestamptz, code text, title text, currency text, price numeric, share numeric, buyer text)
+language sql stable security definer set search_path = public as $$
+  select o.confirmed_at, c.code, c.title, o.currency, oi.price,
+         round(oi.price * coalesce((select (value->>'tutor_share_percent')::numeric from public.settings where key = 'payouts'), 70) / 100, 2),
+         split_part(coalesce(nullif(p.full_name, ''), 'Student'), ' ', 1)
+    from public.order_items oi
+    join public.orders o on o.id = oi.order_id and o.status = 'paid'
+    join public.courses c on c.id = oi.course_id
+    join public.profiles p on p.id = o.user_id
+   where c.tutor_id = auth.uid() or public.is_admin()
+   order by o.confirmed_at desc
+   limit 500
+$$;
+revoke execute on function public.tutor_sales() from anon;

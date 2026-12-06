@@ -3,6 +3,7 @@ import Screen from "@/screens/Quiz";
 import { area, ANY } from '@/lib/me';
 import { studentStats } from '@/lib/student';
 
+export const dynamic = "force-dynamic";
 export const metadata = { title: "Quiz" };
 
 export default async function Page({ searchParams }) {

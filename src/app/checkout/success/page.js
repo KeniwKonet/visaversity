@@ -2,6 +2,7 @@ import Screen from "@/screens/OrderSuccess";
 import { area, ANY } from '@/lib/me';
 import { studentStats, STATUS, fmtMoney, fmtDate } from '@/lib/student';
 
+export const dynamic = "force-dynamic";
 export const metadata = { title: "Purchases" };
 
 export default async function Page({ searchParams }) {

@@ -3,6 +3,7 @@ import { area, ANY } from '@/lib/me';
 import { myCourses } from '@/lib/student';
 import { getCatalog } from '@/lib/catalog';
 
+export const dynamic = "force-dynamic";
 export const metadata = { title: "Flight deck" };
 
 function greeting() {

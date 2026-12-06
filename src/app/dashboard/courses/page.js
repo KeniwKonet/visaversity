@@ -2,6 +2,7 @@ import Screen from "@/screens/MyCourses";
 import { area, ANY } from '@/lib/me';
 import { studentStats, myCourses } from '@/lib/student';
 
+export const dynamic = "force-dynamic";
 export const metadata = { title: "My courses" };
 
 export default async function Page() {

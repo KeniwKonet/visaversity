@@ -203,6 +203,8 @@ export default function TutorBuilderScreen(props) {
             </div>
           </div>
           <div className="content">
+            {props.live ? props.live : (
+            <>
             <div style={{ "display": "flex", "gap": "8px", "flexWrap": "wrap" }}>
               <span className="mono" style={{ "padding": "10px 14px", "borderRadius": "10px", "background": "#2CCBF5", "color": "#060B1F" }}>
                 1 · Details
@@ -399,6 +401,8 @@ export default function TutorBuilderScreen(props) {
                 </button>
               </aside>
             </div>
+                      </>
+            )}
           </div>
         </div>
       </div>

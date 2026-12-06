@@ -194,6 +194,8 @@ export default function AdminOverviewScreen(props) {
             </div>
           </div>
           <div className="content">
+            {props.live ? props.live : (
+            <>
             <div className="g4">
               <div className="notch-wrap">
                 <div className="kpi-card notch hi">
@@ -515,6 +517,8 @@ export default function AdminOverviewScreen(props) {
                 </div>
               </div>
             </div>
+                      </>
+            )}
           </div>
         </div>
       </div>

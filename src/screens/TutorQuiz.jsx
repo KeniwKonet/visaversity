@@ -195,6 +195,8 @@ export default function TutorQuizScreen(props) {
             </div>
           </div>
           <div className="content">
+            {props.live ? props.live : (
+            <>
             <div className="two">
               <div className="main" style={{ "display": "flex", "flexDirection": "column", "gap": "16px" }}>
                 {(v.qs || []).map((q, __i8) => (
@@ -285,6 +287,8 @@ export default function TutorQuizScreen(props) {
                 </button>
               </aside>
             </div>
+                      </>
+            )}
           </div>
         </div>
       </div>

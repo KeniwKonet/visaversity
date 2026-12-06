@@ -195,6 +195,8 @@ export default function TutorStudentsScreen(props) {
             </div>
           </div>
           <div className="content">
+            {props.live ? props.live : (
+            <>
             <div role="tablist" className="chips">
               {(v.tabs || []).map((t, __i7) => (
                 <Fragment key={__i7}>
@@ -364,6 +366,8 @@ export default function TutorStudentsScreen(props) {
                 </div>
               </>
             ) : null}
+                      </>
+            )}
           </div>
         </div>
       </div>

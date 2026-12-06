@@ -2,6 +2,7 @@ import { redirect } from 'next/navigation';
 import Screen from "@/screens/Auth";
 import { getSession, homeFor } from '@/lib/session';
 
+export const dynamic = "force-dynamic";
 export const metadata = { title: "Log in or sign up" };
 
 export default async function Page({ searchParams }) {

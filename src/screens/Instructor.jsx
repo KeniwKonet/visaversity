@@ -204,31 +204,36 @@ export default function InstructorScreen(props) {
             {(v.list || []).map((c, __i6) => (
               <Fragment key={__i6}>
                 {" "}
-                <Link href="/courses/detail" className="ccard lift" aria-label={c.title}>
+                <Link href="/courses/detail" className="ccard" aria-label={`${c.title}, ${c.dur}, ${c.price}`}>
                   <div className="ccard-top" style={{ "background": c.tint }}>
-                    <span className="ccard-ic" aria-hidden="true">
-                      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                        <path d={c.icon}></path>
-                      </svg>
-                    </span>
-                    <span style={{ "font": "600 13px 'Outfit', sans-serif", "color": "#3A4256" }}>
-                      {c.catL}
-                    </span>
-                  </div>
-                  <div className="ccard-body">
+                    <div className="ccard-row">
+                      <span className="ccard-code">
+                        {c.code}
+                      </span>
+                      <span className="ccard-cat">
+                        {c.catL}
+                      </span>
+                    </div>
                     <h3 className="ccard-t">
                       {c.title}
                     </h3>
-                    <span className="ccard-meta">
-                      Flymatas Varsity faculty
+                  </div>
+                  <div className="ccard-bot">
+                    <span>
+                      <i>
+                        Duration
+                      </i>
+                      <b>
+                        {c.dur}
+                      </b>
                     </span>
-                    {" "}
-                    <span className="ccard-meta">
-                      {c.dur}{" · "}{c.level}
-                    </span>
-                    {" "}
-                    <span className="ccard-price">
-                      {c.price}
+                    <span>
+                      <i>
+                        Fare
+                      </i>
+                      <b>
+                        {c.price}
+                      </b>
                       {c.hasWas ? (
                         <>
                           <s>
@@ -237,6 +242,7 @@ export default function InstructorScreen(props) {
                         </>
                       ) : null}
                     </span>
+                    <span className="ccard-bar" aria-hidden="true"></span>
                   </div>
                 </Link>
                 {" "}
@@ -244,7 +250,7 @@ export default function InstructorScreen(props) {
             ))}
           </div>
         </section>
-        <footer id="contact" style={{ "margin": "96px 0 0", "borderRadius": "0", "background": "#0E1428", "--bg": "#0C0D11", "--card": "#1A1B21", "--sunk": "#24252C", "--fg": "#FDFDFA", "--mut": "#A3A7B5", "--line": "rgba(255,255,255,.14)", "--ink": "#2CCBF5", "color": "var(--fg)" }}>
+        <footer id="contact" style={{ "margin": "96px 14px 14px", "borderRadius": "32px", "background": "#0C0D12", "--bg": "#0C0D11", "--card": "#1A1B21", "--sunk": "#24252C", "--fg": "#FDFDFA", "--mut": "#A3A7B5", "--line": "rgba(255,255,255,.14)", "--ink": "#2CCBF5", "color": "var(--fg)" }}>
           <div className="wrap" style={{ "paddingTop": "64px", "paddingBottom": "40px", "display": "flex", "flexDirection": "column", "gap": "44px" }}>
             <div className="g4" style={{ "gap": "32px" }}>
               <div style={{ "display": "flex", "flexDirection": "column", "gap": "14px" }}>

@@ -253,7 +253,7 @@ export default function AdminOverviewScreen(props) {
                     ₦ · example
                   </span>
                 </div>
-                <div role="img" aria-label="Weekly revenue chart, example data" style={{ "display": "flex", "alignItems": "flex-end", "gap": "10px", "paddingTop": "34px" }}>
+                <div role="img" aria-label="Weekly revenue chart, example data" style={{ "display": "flex", "alignItems": "flex-end", "gap": "10px", "paddingTop": "34px", "overflow": "hidden" }}>
                   <div style={{ "flex": "1 1 0", "display": "flex", "flexDirection": "column", "alignItems": "center", "gap": "8px", "position": "relative" }}>
                     <div style={{ "width": "100%", "maxWidth": "30px", "height": "180px", "borderRadius": "999px", "background": "var(--sunk)", "display": "flex", "alignItems": "flex-end", "overflow": "hidden" }}>
                       <div style={{ "width": "100%", "height": "85px", "borderRadius": "999px", "background": "var(--bar)" }}></div>

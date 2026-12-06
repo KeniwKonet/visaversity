@@ -523,3 +523,21 @@ language sql stable security definer set search_path = public as $$
    limit 500
 $$;
 revoke execute on function public.tutor_sales() from anon;
+
+-- Keep course_id consistent down the tree, so RLS checks on course_id can't be sidestepped.
+create or replace function public.sync_course_id()
+returns trigger language plpgsql security definer set search_path = public as $$
+begin
+  if tg_table_name = 'lessons' then
+    select course_id into new.course_id from public.modules where id = new.module_id;
+  elsif tg_table_name in ('lesson_content') then
+    select course_id into new.course_id from public.lessons where id = new.lesson_id;
+  elsif tg_table_name = 'quizzes' and new.lesson_id is not null then
+    select course_id into new.course_id from public.lessons where id = new.lesson_id;
+  end if;
+  if new.course_id is null then raise exception 'Parent not found'; end if;
+  return new;
+end $$;
+create trigger lessons_sync_course before insert or update on public.lessons for each row execute function public.sync_course_id();
+create trigger lesson_content_sync_course before insert or update on public.lesson_content for each row execute function public.sync_course_id();
+create trigger quizzes_sync_course before insert or update on public.quizzes for each row execute function public.sync_course_id();

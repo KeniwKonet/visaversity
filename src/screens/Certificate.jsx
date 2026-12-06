@@ -20,6 +20,7 @@ export default function CertificateScreen(props) {
   const setState = (patch) => setRaw((s) => ({ ...s, ...(typeof patch === 'function' ? patch(s) : patch) }));
   const v = new Logic(state, setState, props).renderVals();
   const C = props.cert;
+
   const body = (
     <>
       <div className="cert" style={{ "width": "1123px", "height": "794px", "boxSizing": "border-box", "position": "relative", "overflow": "hidden", "background": "#FDFDFA", "color": "#0B1A4D", "fontFamily": "'Outfit', sans-serif", "padding": "28px" }}>
@@ -103,13 +104,13 @@ export default function CertificateScreen(props) {
   if (!props.framed) return body;
   return (
     <div style={{ "minHeight": "100vh", "background": "#E9EEF8", "padding": "24px 12px", "display": "flex", "flexDirection": "column", "alignItems": "center", "gap": "16px" }}>
-      <style>{`.cert-scale{width:1123px;transform-origin:top center}@media (max-width:1160px){.cert-scale{transform:scale(calc((100vw - 24px) / 1123px));margin-bottom:calc((100vw - 24px) / 1123 * 794px - 794px)}}@media print{@page{size:A4 landscape;margin:0}.cert-bar{display:none !important}body{background:#fff}.cert-scale{transform:none !important;margin:0 !important}}`}</style>
+      <style>{`@media print{@page{size:A4 landscape;margin:0}.cert-bar{display:none !important}body{background:#fff}.cert{zoom:1 !important}}`}</style>
       <div className="cert-bar" style={{ "display": "flex", "gap": "10px", "flexWrap": "wrap", "justifyContent": "center" }}>
         <a className="btn btn-ghost" href={props.backHref || '/dashboard'} style={{ "background": "#fff", "color": "#0B1A4D" }}>Back</a>
         <button type="button" className="btn btn-cyan" onClick={() => window.print()} style={{ "border": 0, "cursor": "pointer" }}>Print or save as PDF</button>
         {C ? <a className="btn btn-ghost" href={`/verify?code=${encodeURIComponent(C.code)}`} style={{ "background": "#fff", "color": "#0B1A4D" }}>Verify link</a> : null}
       </div>
-      <div className="cert-scale">{body}</div>
+      <div className="cert-box">{body}</div>
     </div>
   );
 }

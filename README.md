@@ -4,7 +4,7 @@ The web app for [flymatasvarsity.com](https://flymatasvarsity.com), the fully on
 
 Built with **Next.js 16 (App Router)**, **React 19** and **Tailwind CSS 4**. Every screen follows the approved Varsity design, including the light/dark mode switch.
 
-> This is the front end. Every screen is built and clickable, using demo data. Login, payments, course data and saving in the admin and tutor areas still need a backend.
+> The app runs on **Supabase** (database, sign-in, file storage) and sends email through **ZeptoMail**. Payments are bank transfers that an admin confirms. Without Supabase keys the site still runs, showing the original demo data, so the design can be previewed anywhere.
 
 ## Getting started
 
@@ -68,3 +68,49 @@ Each file in `src/screens` is a client component. Its state and derived values s
 ## Deploying
 
 The app deploys to Vercel with no extra setup: import the repo and use the default Next.js settings.
+
+
+## Backend
+
+| Piece | What it does |
+| --- | --- |
+| Supabase Auth | Email and password sign-up, log-in, password reset. Roles: `student` (default), `tutor`, `admin`. |
+| Supabase Postgres | Courses, modules, lessons, quizzes, orders, enrolments, progress, certificates, blog, messages, settings. Every table has row level security. |
+| Supabase Storage | `avatars` and `course-covers` (public), `lesson-files` (enrolled students only), `payment-proofs` (owner and admins only). |
+| ZeptoMail | Welcome, order and bank details, payment confirmed or rejected, certificate issued, contact replies, tutor approval, admin alerts. |
+| Next.js server actions | All writes go through `src/app/actions/*`. Each one checks the role again; the database checks it a third time. |
+
+### How a sale works
+
+1. A student picks a course and places an order (`create_order` works out the price on the server, in ₦ or $, with any coupon).
+2. They get the bank details on screen and by email, transfer the money and upload the receipt.
+3. Admin → Orders → **Check payment** shows it. Admin views the receipt and clicks **Confirm**.
+4. The student is enrolled and emailed. They learn, pass the quizzes and claim a certificate, which anyone can check on `/verify`.
+
+### Set up (once)
+
+1. **Supabase project.** Create one at supabase.com. In **SQL Editor**, run `supabase/setup.sql` (or apply `supabase/migrations/` in order with the Supabase CLI). This creates the tables, security rules, storage buckets and the current 10 courses.
+2. **Auth URLs.** Authentication → URL Configuration: Site URL `https://flymatasvarsity.com`; add redirect URLs `https://flymatasvarsity.com/auth/confirm` and `https://visaversity.theorbits.app/auth/confirm`.
+3. **Auth emails through ZeptoMail.** Authentication → Emails → SMTP settings: host `smtp.zeptomail.com`, port `587`, username `emailapikey`, password = the Mail Agent's SMTP password, sender = your verified address. (Supabase's built-in mailer is heavily rate-limited, so this matters.)
+4. **Environment variables** on Orbits (and in `.env.local` for development). Copy `.env.example` and fill it in.
+5. **First admin.** Sign up on the site, then in Supabase SQL Editor run:
+   ```sql
+   update public.profiles set role = 'admin' where email = 'you@example.com';
+   ```
+6. **Bank details.** Log in as admin → Settings → Payments, and enter the account students should pay into. Fill in the prices for the courses marked "Coming soon" under Admin → Courses → Edit.
+
+### Deploying on Orbits
+
+It is a standard Next.js app: build with `npm run build`, start with `npm start` (Node 20.9+). Add the variables from `.env.example` in the Orbits project settings and redeploy. `NEXT_PUBLIC_*` values are read at build time, so redeploy after changing them.
+
+### Where things live
+
+```
+supabase/migrations/   schema, security rules and RPCs, seed data
+src/lib/               Supabase clients, data loaders, email
+src/app/actions/       server actions (auth, orders, learning, profile, tutor, admin, public forms)
+src/components/live/   the working tutor and admin panels
+src/screens/           the screens converted from the design
+```
+
+> The screens in `src/screens/` now carry backend wiring, so they should be edited here directly rather than regenerated from the design canvas.

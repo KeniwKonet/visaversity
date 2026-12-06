@@ -1,6 +1,8 @@
 "use client";
 
-import { Fragment, useState } from 'react';
+import { Fragment, useState, useEffect } from 'react';
+import { useRouter } from 'next/navigation';
+import { markLesson, claimCertificate } from '@/app/actions/learning';
 import Link from 'next/link';
 
 // Screen converted from the Lesson design. State and derived values mirror the design's logic.
@@ -24,6 +26,24 @@ class Logic {
     const mods = M.map(([code, t, ls], mi) => ({ code, t, color: mi === s.m ? '#2CCBF5' : 'var(--mut)', lessons: ls.map(([lt, d], li) => {
       const pos = flat.findIndex(f => f[0] === mi && f[1] === li); const cur = pos === idx; const done = pos < idx;
       return { t: lt, d, cur: cur ? 'true' : 'false', bg: cur ? 'rgba(44,203,245,.14)' : 'transparent', fg: cur ? 'var(--fg)' : 'var(--fg)', dotBg: done ? '#2CCBF5' : cur ? 'var(--fg)' : 'var(--line)', mark: done ? '✓' : '', pick: () => this.setState({ m: mi, l: li }) }; }) }));
+    const V = this.props.view;
+    if (V) {
+      const F = V.modules.flatMap((m) => m.lessons);
+      const i = F.findIndex((l) => l.id === V.current?.id);
+      const cur = F[i];
+      const href = (l) => `/learn?c=${encodeURIComponent(V.course.slug)}&l=${l.id}`;
+      const vmods = V.modules.map((m) => ({ code: m.code, t: m.title, color: cur && m.lessons.some((l) => l.id === cur.id) ? '#2CCBF5' : 'var(--mut)', lessons: m.lessons.map((l) => {
+        const isCur = cur && l.id === cur.id;
+        return { t: l.title, d: l.kind === 'quiz' ? `Quiz${l.dur ? ' · ' + l.dur : ''}` : l.dur, cur: isCur ? 'true' : 'false', bg: isCur ? 'rgba(44,203,245,.14)' : 'transparent', fg: 'var(--fg)', dotBg: l.done ? '#2CCBF5' : isCur ? 'var(--fg)' : 'var(--line)', mark: l.done ? '✓' : '', pick: () => this.props.nav(href(l)) }; }) }));
+      const m = cur ? V.modules[cur.mi] : null;
+      const allDone = V.doneCount === V.total && V.total > 0;
+      return { live: true, V, cur, mods: vmods, current: cur ? cur.title : 'This course has no lessons yet',
+        where: cur ? `${V.course.code} · Module ${cur.mi + 1} · Lesson ${cur.li + 1} of ${m.lessons.length}` : V.course.code,
+        label: cur ? `Lesson ${cur.mi + 1}.${cur.li + 1}` : '',
+        pct: V.total ? Math.round((100 * V.doneCount) / V.total) : 0, allDone,
+        prevHref: i > 0 ? href(F[i - 1]) : null, nextHref: i >= 0 && i < F.length - 1 ? href(F[i + 1]) : null,
+        quizHref: V.quizId ? `/learn/quiz?c=${encodeURIComponent(V.course.slug)}&q=${V.quizId}` : null };
+    }
     return { mods, current: flat[idx][2], prev: go(-1), next: go(1) };
     })();
     const light = (s.theme || 'light') === 'light';
@@ -31,10 +51,33 @@ class Logic {
   }
 }
 
-export default function LessonScreen(props) {
+export default function LessonScreen(rawProps) {
+  const router = useRouter();
+  const props = { ...rawProps, nav: (h) => router.push(h) };
   const [state, setRaw] = useState(INITIAL_STATE);
+  const [busy, setBusy] = useState(false);
+  const [msg, setMsg] = useState('');
+  const [note, setNote] = useState('');
   const setState = (patch) => setRaw((s) => ({ ...s, ...(typeof patch === 'function' ? patch(s) : patch) }));
   const v = new Logic(state, setState, props).renderVals();
+  const noteKey = v.live && v.cur ? `fav-note-${v.cur.id}` : null;
+  useEffect(() => { if (!noteKey) return; try { setNote(localStorage.getItem(noteKey) || ''); } catch {} }, [noteKey]);
+  const saveNote = () => { if (!noteKey) return; try { localStorage.setItem(noteKey, note); setMsg('Note saved on this device.'); } catch { setMsg('Could not save the note on this device.'); } };
+  const completeAndNext = async () => {
+    if (!v.live) return v.next();
+    if (!v.cur) return;
+    setBusy(true); setMsg('');
+    if (!v.cur.done) { const r = await markLesson(v.cur.id, v.V.course.id, true); if (r.error) { setMsg(r.error); setBusy(false); return; } }
+    if (v.nextHref) router.push(v.nextHref); else router.refresh();
+    setBusy(false);
+  };
+  const getCertificate = async () => {
+    setBusy(true); setMsg('');
+    const r = await claimCertificate(v.V.course.id);
+    setBusy(false);
+    if (r.error) setMsg(r.error); else router.push(`/certificate?code=${encodeURIComponent(r.code)}`);
+  };
+  const E = props.embed;
   return (
     <>
       <div className="th" data-theme={v.theme} style={{ "width": "100%", "overflowX": "hidden", "background": "var(--bg)", "color": "var(--fg)", "minHeight": "100vh" }}>
@@ -50,13 +93,28 @@ export default function LessonScreen(props) {
                 Flight deck
               </Link>
               <span className="mono muted">
-                VIS-101 · Module 4 · Lesson 2 of 3
+                {v.live ? v.where : 'VIS-101 · Module 4 · Lesson 2 of 3'}
               </span>
               <a className="btn btn-ghost" href="#notes" style={{ "minHeight": "40px" }}>
                 Notes
               </a>
             </header>
             <div style={{ "padding": "24px", "display": "flex", "flexDirection": "column", "gap": "22px" }}>
+{v.live ? (
+              <div style={{ "borderRadius": "20px", "aspectRatio": "16 / 9", "overflow": "hidden", "background": "#060B1F", "border": "1px solid rgba(44,203,245,.25)", "display": "grid", "placeItems": "center" }}>
+                {E?.type === 'iframe' ? (
+                  <iframe src={E.src} title={v.current} allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowFullScreen style={{ "width": "100%", "height": "100%", "border": 0 }} />
+                ) : E?.type === 'video' ? (
+                  <video src={E.src} controls playsInline controlsList="nodownload" style={{ "width": "100%", "height": "100%", "background": "#000" }} />
+                ) : (
+                  <div style={{ "textAlign": "center", "padding": "24px", "color": "#B4C0E0" }}>
+                    <div className="h" style={{ "fontSize": "26px", "color": "#FDFDFA" }}>{v.cur?.kind === 'quiz' ? 'Quiz time' : 'Reading lesson'}</div>
+                    <div style={{ "marginTop": "8px" }}>{v.cur?.kind === 'quiz' ? 'Answer the questions to complete this lesson.' : 'This lesson has notes instead of a video. Read them below.'}</div>
+                    {v.quizHref ? <Link className="btn btn-cyan" href={v.quizHref} style={{ "marginTop": "16px" }}>Start the quiz</Link> : null}
+                  </div>
+                )}
+              </div>
+) : (
               <div className="sky stars" style={{ "borderRadius": "20px", "aspectRatio": "16 / 9", "display": "grid", "placeItems": "center", "border": "1px solid rgba(44,203,245,.25)" }}>
                 <div className="hud" aria-hidden="true" style={{ "position": "absolute", "inset": "0", "opacity": ".6" }}></div>
                 <div aria-hidden="true" style={{ "position": "absolute", "left": "24px", "top": "20px" }} className="mono">
@@ -85,22 +143,31 @@ export default function LessonScreen(props) {
                   </span>
                 </div>
               </div>
+)}
               <div style={{ "display": "flex", "justifyContent": "space-between", "alignItems": "flex-start", "gap": "16px", "flexWrap": "wrap" }}>
                 <div>
                   <span className="mono" style={{ "color": "var(--ink)" }}>
-                    Lesson 4.2
+                    {v.live ? v.label : 'Lesson 4.2'}
                   </span>
                   <h1 className="h" style={{ "fontSize": "40px", "marginTop": "8px" }}>
                     {v.current}
                   </h1>
                 </div>
                 <div style={{ "display": "flex", "gap": "10px" }}>
-                  <button type="button" className="btn btn-ghost" onClick={v.prev}>
+                  <button type="button" className="btn btn-ghost" onClick={v.live ? () => v.prevHref && router.push(v.prevHref) : v.prev} disabled={v.live && !v.prevHref}>
                     Previous
                   </button>
-                  <button type="button" className="btn btn-cyan" onClick={v.next}>
-                    {"Mark complete & next"}
+                  {v.live && v.cur?.kind === 'quiz' && !v.cur.done && v.quizHref ? (
+                    <Link className="btn btn-cyan" href={v.quizHref}>Take the quiz</Link>
+                  ) : v.live && v.allDone && v.V.course.hasCertificate ? (
+                    <button type="button" className="btn btn-cyan" onClick={v.V.course.cert ? () => router.push(`/certificate?code=${encodeURIComponent(v.V.course.cert)}`) : getCertificate} disabled={busy}>
+                      {v.V.course.cert ? 'View certificate' : busy ? 'Issuing…' : 'Get my certificate'}
+                    </button>
+                  ) : (
+                  <button type="button" className="btn btn-cyan" onClick={completeAndNext} disabled={busy || (v.live && !v.cur)}>
+                    {busy ? 'Saving…' : v.live && v.cur?.done ? (v.nextHref ? 'Next lesson' : 'Completed') : v.live && !v.nextHref ? 'Mark complete' : "Mark complete & next"}
                   </button>
+                  )}
                 </div>
               </div>
               <div className="g2">
@@ -109,15 +176,19 @@ export default function LessonScreen(props) {
                     In this lesson
                   </h2>
                   <p className="muted" style={{ "margin": "0", "fontSize": "15px", "lineHeight": "1.65" }}>
-                    [Lesson summary from the instructor goes here: key points, downloads and links.]
+                    {v.live ? (props.content?.body || 'No notes for this lesson.') : '[Lesson summary from the instructor goes here: key points, downloads and links.]'}
                   </p>
+                  {v.live && props.content?.resource_url ? (
+                    <a className="btn btn-ghost" href={props.content.resource_url} target="_blank" rel="noreferrer" style={{ "marginTop": "14px" }}>Download lesson file</a>
+                  ) : null}
+                  {msg ? <p role="status" style={{ "margin": "12px 0 0", "fontSize": "14px", "color": "var(--ink)" }}>{msg}</p> : null}
                 </div>
                 <div id="notes" className="panel" style={{ "padding": "22px", "display": "flex", "flexDirection": "column", "gap": "10px" }}>
                   <label htmlFor="note" className="h" style={{ "fontSize": "22px" }}>
                     My notes
                   </label>
-                  <textarea id="note" className="input" rows="4" style={{ "padding": "12px 16px" }} placeholder="Write a note at 04:12…" />
-                  <button type="button" className="btn btn-ghost" style={{ "alignSelf": "flex-start" }}>
+                  <textarea id="note" className="input" rows="4" style={{ "padding": "12px 16px" }} placeholder={v.live ? 'Write a note for this lesson…' : 'Write a note at 04:12…'} value={v.live ? note : undefined} onChange={v.live ? (e) => setNote(e.target.value) : undefined} />
+                  <button type="button" className="btn btn-ghost" style={{ "alignSelf": "flex-start" }} onClick={saveNote}>
                     Save note
                   </button>
                 </div>
@@ -132,10 +203,10 @@ export default function LessonScreen(props) {
               </span>
               <div style={{ "display": "flex", "alignItems": "center", "gap": "12px", "marginTop": "8px" }}>
                 <div style={{ "flex": "1 1 auto", "height": "8px", "background": "var(--line)", "borderRadius": "8px" }}>
-                  <div style={{ "width": "62%", "height": "100%", "background": "#2CCBF5", "borderRadius": "8px" }}></div>
+                  <div style={{ "width": `${v.live ? v.pct : 62}%`, "height": "100%", "background": "#2CCBF5", "borderRadius": "8px" }}></div>
                 </div>
                 <span className="mono" style={{ "color": "var(--ink)" }}>
-                  62%
+                  {v.live ? v.pct : 62}%
                 </span>
               </div>
             </div>

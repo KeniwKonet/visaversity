@@ -1,11 +1,13 @@
 "use client";
 
 import { Fragment, useState } from 'react';
+import { useRouter } from 'next/navigation';
+import { submitQuiz } from '@/app/actions/learning';
 import Link from 'next/link';
 import { signOut } from '@/app/actions/auth';
 
 // Screen converted from the Quiz design. State and derived values mirror the design's logic.
-const INITIAL_STATE = {"a": "B", "theme": "light"};
+const INITIAL_STATE = {"a": "B", "theme": "light", "i": 0, "ans": [], "result": null, "busy": false, "err": ""};
 
 class Logic {
   constructor(state, setState, props) {
@@ -20,6 +22,24 @@ class Logic {
     const v = (() => {
     const opts = [['A', 'A large, recent deposit right before applying'], ['B', 'Steady income and balance over several months'], ['C', 'A balance shown only on the day you apply'], ['D', 'Funds held in a friend’s account']]
       .map(([k, t]) => ({ k, t, on: s.a === k ? 'true' : 'false', border: s.a === k ? '#2CCBF5' : 'var(--line)', bg: s.a === k ? 'rgba(44,203,245,.12)' : 'transparent', keyBg: s.a === k ? '#2CCBF5' : 'var(--line)', keyFg: s.a === k ? '#060B1F' : 'var(--fg)', pick: () => this.setState({ a: k }) }));
+    const Q = this.props.quiz;
+    if (Q) {
+      const n = Q.questions.length;
+      const cur = Q.questions[s.i] || { prompt: '', options: [] };
+      const letters = 'ABCDEFGH';
+      const R = s.result;
+      const qopts = cur.options.map((t, k) => {
+        const on = s.ans[s.i] === k;
+        const rev = R ? R.review?.[s.i] : null;
+        const good = rev && rev.correct === k; const bad = rev && on && rev.correct !== k;
+        return { k: letters[k], t, on: on ? 'true' : 'false', border: good ? '#22B573' : bad ? '#FD6886' : on ? '#2CCBF5' : 'var(--line)', bg: good ? 'rgba(34,181,115,.12)' : bad ? 'rgba(253,104,134,.12)' : on ? 'rgba(44,203,245,.12)' : 'transparent', keyBg: on ? '#2CCBF5' : 'var(--line)', keyFg: on ? '#060B1F' : 'var(--fg)', pick: () => { if (R) return; const a = [...s.ans]; a[s.i] = k; this.setState({ ans: a }); } };
+      });
+      return { live: true, Q, R, n, opts: qopts, qn: s.i + 1, prog: `${Math.round(((s.i + 1) / Math.max(n, 1)) * 100)}%`, q: cur.prompt,
+        answered: s.ans.filter((x) => x != null).length,
+        dots: Q.questions.map((_, k) => ({ k: k + 1, cur: k === s.i, done: s.ans[k] != null, right: R?.review?.[k] ? R.review[k].given === R.review[k].correct : null, go: () => this.setState({ i: k }) })),
+        prev: () => this.setState({ i: Math.max(0, s.i - 1) }),
+        next: () => this.setState({ i: Math.min(n - 1, s.i + 1) }) };
+    }
     return { opts, qn: 3, prog: '50%', q: 'Which bank statement pattern is most likely to support a visitor visa application?' };
     })();
     const light = (s.theme || 'light') === 'light';
@@ -31,6 +51,14 @@ export default function QuizScreen(props) {
   const [state, setRaw] = useState(INITIAL_STATE);
   const setState = (patch) => setRaw((s) => ({ ...s, ...(typeof patch === 'function' ? patch(s) : patch) }));
   const v = new Logic(state, setState, props).renderVals();
+  const router = useRouter();
+  const send = async () => {
+    if (v.answered < v.n) { setState({ err: `Answer all ${v.n} questions first.` }); return; }
+    setState({ busy: true, err: '' });
+    const r = await submitQuiz(v.Q.id, Array.from({ length: v.n }, (_, k) => state.ans[k]));
+    setState(r.error ? { busy: false, err: r.error } : { busy: false, result: r.result, i: 0 });
+    if (!r.error) router.refresh();
+  };
   return (
     <>
       <div className="th" data-theme={v.theme} style={{ "width": "100%", "overflowX": "hidden", "background": "var(--bg)", "color": "var(--fg)", "minHeight": "100vh" }}>
@@ -190,7 +218,7 @@ export default function QuizScreen(props) {
               Example data
             </span>) : null}
             <div style={{ "display": "flex", "gap": "10px", "alignItems": "center", "flexWrap": "wrap" }}>
-              <Link className="btn btn-ghost btn-sm" href="/learn">
+              <Link className="btn btn-ghost btn-sm" href={v.live ? v.Q.backHref : '/learn'}>
                 Back to lesson
               </Link>
             </div>
@@ -200,13 +228,13 @@ export default function QuizScreen(props) {
               <div className="main panel" style={{ "padding": "30px", "display": "flex", "flexDirection": "column", "gap": "22px" }}>
                 <div style={{ "display": "flex", "justifyContent": "space-between", "alignItems": "center", "flexWrap": "wrap", "gap": "12px" }}>
                   <span className="mono" style={{ "color": "var(--ink)" }}>
-                    {"Question "}{v.qn}{" of 5"}
+                    {"Question "}{v.qn}{" of "}{v.live ? v.n : 5}
                   </span>
                   <span className="mono" style={{ "color": "#F5B82C", "display": "flex", "gap": "6px", "alignItems": "center" }}>
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                       <path d="M12 7v5l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z"></path>
                     </svg>
-                    {" 08:42 left"}
+                    {v.live ? (v.R ? ` Score ${v.R.score}%` : ` ${v.answered}/${v.n} answered`) : " 08:42 left"}
                   </span>
                 </div>
                 <div style={{ "height": "6px", "background": "var(--line)", "borderRadius": "6px" }}>
@@ -215,6 +243,12 @@ export default function QuizScreen(props) {
                 <h2 className="h" style={{ "fontSize": "30px", "lineHeight": "1.25" }}>
                   {v.q}
                 </h2>
+                {v.R ? (
+                  <div role="status" style={{ "padding": "16px 18px", "borderRadius": "14px", "background": v.R.passed ? 'rgba(34,181,115,.12)' : 'rgba(253,104,134,.12)', "border": `1px solid ${v.R.passed ? '#22B573' : '#FD6886'}` }}>
+                    <strong>{v.R.passed ? `Passed: ${v.R.right} of ${v.R.total} correct (${v.R.score}%).` : `Not yet: ${v.R.right} of ${v.R.total} correct (${v.R.score}%). You need ${v.R.pass_mark}%.`}</strong>
+                    <div className="muted" style={{ "fontSize": "14px", "marginTop": "4px" }}>{v.R.passed ? 'This lesson is now marked complete. Review the answers below.' : 'Review the answers below, then try again.'}</div>
+                  </div>
+                ) : null}
                 <div role="radiogroup" aria-label="Answer choices" style={{ "display": "flex", "flexDirection": "column", "gap": "10px" }}>
                   {(v.opts || []).map((o, __i9) => (
                     <Fragment key={__i9}>
@@ -230,12 +264,27 @@ export default function QuizScreen(props) {
                   ))}
                 </div>
                 <div style={{ "display": "flex", "justifyContent": "space-between", "gap": "10px" }}>
-                  <button type="button" className="btn btn-ghost">
+                  <button type="button" className="btn btn-ghost" onClick={v.live ? v.prev : undefined} disabled={v.live && v.qn === 1}>
                     Previous
                   </button>
-                  <button type="button" className="btn btn-cyan">
-                    Submit answer
+                  {v.live && v.qn < v.n ? (
+                    <button type="button" className="btn btn-cyan" onClick={v.next}>
+                      Next question
+                    </button>
+                  ) : v.live && v.R ? (
+                    v.R.passed ? (
+                      <Link className="btn btn-cyan" href={v.Q.backHref}>Back to the course</Link>
+                    ) : (
+                      <button type="button" className="btn btn-cyan" onClick={() => setState({ result: null, ans: [], i: 0 })}>Try again</button>
+                    )
+                  ) : (
+                  <button type="button" className="btn btn-cyan" onClick={v.live ? send : undefined} disabled={state.busy}>
+                    {v.live ? (state.busy ? 'Marking…' : 'Submit quiz') : 'Submit answer'}
                   </button>
+                  )}
+                </div>
+                {state.err ? <p role="alert" style={{ "margin": 0, "color": "#C23559", "fontSize": "14px" }}>{state.err}</p> : null}
+                <div style={{ "display": "none" }}>
                 </div>
               </div>
               <aside className="side" style={{ "display": "flex", "flexDirection": "column", "gap": "14px" }}>
@@ -244,16 +293,28 @@ export default function QuizScreen(props) {
                     Quiz
                   </span>
                   <h3 className="h" style={{ "fontSize": "22px", "marginTop": "6px" }}>
-                    Module 3 check: Proof of funds
+                    {v.live ? v.Q.title : 'Module 3 check: Proof of funds'}
                   </h3>
                   <p className="muted" style={{ "margin": "8px 0 0", "fontSize": "14px" }}>
-                    VIS-101 · Pass mark 70% · 2 attempts
+                    {v.live ? `${v.Q.code} · Pass mark ${v.Q.passMark}%${v.Q.best != null ? ` · Best ${v.Q.best}%` : ''}` : 'VIS-101 · Pass mark 70% · 2 attempts'}
                   </p>
                 </div>
                 <div className="panel" style={{ "padding": "22px" }}>
                   <span className="mono muted">
                     Questions
                   </span>
+{v.live ? (
+                  <div style={{ "display": "grid", "gridTemplateColumns": "repeat(5, minmax(0,1fr))", "gap": "8px", "marginTop": "12px" }}>
+                    {v.dots.map((d) => (
+                      <button key={d.k} type="button" onClick={d.go} aria-label={`Question ${d.k}`} style={{ "height": "40px", "borderRadius": "10px", "display": "grid", "placeItems": "center", "fontWeight": "700", "cursor": "pointer", "font": "700 14px 'Outfit', sans-serif",
+                        "background": d.right === true ? '#22B573' : d.right === false ? '#FD6886' : d.done ? '#2CCBF5' : 'transparent',
+                        "color": d.done || d.right != null ? '#060B1F' : 'var(--mut)',
+                        "border": d.cur ? '1.5px solid #2CCBF5' : '1px solid var(--line)' }}>
+                        {d.k}
+                      </button>
+                    ))}
+                  </div>
+) : (
                   <div style={{ "display": "grid", "gridTemplateColumns": "repeat(5, minmax(0,1fr))", "gap": "8px", "marginTop": "12px" }}>
                     <span style={{ "height": "40px", "borderRadius": "10px", "display": "grid", "placeItems": "center", "background": "#2CCBF5", "color": "#060B1F", "fontWeight": "700" }}>
                       1
@@ -271,6 +332,7 @@ export default function QuizScreen(props) {
                       5
                     </span>
                   </div>
+)}
                 </div>
               </aside>
             </div>

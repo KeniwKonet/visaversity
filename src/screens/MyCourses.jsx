@@ -23,7 +23,8 @@ class Logic {
       { code: 'VIS-101', title: 'Visa Application and Documentation Masterclass', mod: 'NEXT · M4 · LESSON 2', bar: '#2CCBF5', flapc: '#7CF5C4', pct: '62%', left: '4h left', state: 'In flight', cta: 'Continue', done: false },
       { code: 'JPA-201', title: 'Flymatas Japa Companion Masterclass', mod: 'NEXT · M1 · LESSON 3', bar: '#5B8BEA', flapc: '#86D5FF', pct: '18%', left: '3h 25m left', state: 'Taxiing', cta: 'Continue', done: false },
       { code: 'POF-102', title: 'How Proof of Fund Works – Masterclass', mod: 'COMPLETED', bar: '#FD6886', flapc: '#F5B82C', pct: '100%', left: 'certificate ready', state: 'Landed', cta: 'Certificate', done: true }];
-    return { tabs, list: C.filter(c => s.f === 'all' || (s.f === 'done') === c.done) };
+    const L = this.props.courses || C;
+    return { tabs, list: L.filter(c => s.f === 'all' || (s.f === 'done') === c.done), empty: Boolean(this.props.courses) && !this.props.courses.length };
     })();
     const light = (s.theme || 'light') === 'light';
     return Object.assign(v, { theme: light ? 'light' : 'dark', isLight: light, isDark: !light, themeLabel: light ? 'Switch to dark mode' : 'Switch to light mode', toggleTheme: () => this.setState({ theme: light ? 'dark' : 'light' }) });
@@ -221,10 +222,17 @@ export default function MyCoursesScreen(props) {
               </button>
             </div>
             <div style={{ "display": "flex", "flexDirection": "column", "gap": "16px" }}>
+              {v.empty ? (
+                <div className="panel" style={{ "padding": "28px", "display": "flex", "flexDirection": "column", "gap": "12px" }}>
+                  <span className="h" style={{ "fontSize": "28px" }}>No courses yet</span>
+                  <span className="muted">Courses you buy appear here once your payment is confirmed.</span>
+                  <Link className="btn btn-cyan" href="/courses" style={{ "alignSelf": "flex-start" }}>Browse courses</Link>
+                </div>
+              ) : null}
               {(v.list || []).map((c, __i7) => (
                 <Fragment key={__i7}>
                   {" "}
-                  <Link href="/learn" className="pass lift" aria-label={`${c.title}, ${c.pct} complete`}>
+                  <Link href={c.href || "/learn"} className="pass lift" aria-label={`${c.title}, ${c.pct} complete`}>
                     {" "}
                     <span aria-hidden="true" style={{ "position": "absolute", "left": "0", "top": "0", "bottom": "0", "width": "10px", "background": c.bar }}></span>
                     <div style={{ "flex": "999 1 520px", "minWidth": "0", "padding": "22px 26px 22px 34px", "display": "flex", "flexDirection": "column", "gap": "14px" }}>

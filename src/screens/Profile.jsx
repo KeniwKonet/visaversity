@@ -1,6 +1,8 @@
 "use client";
 
-import { Fragment, useState } from 'react';
+import { Fragment, useState, useActionState } from 'react';
+import FormNote from '@/components/FormNote';
+import { updateProfile, changePassword, saveNotifications } from '@/app/actions/profile';
 import Link from 'next/link';
 import { signOut } from '@/app/actions/auth';
 
@@ -19,7 +21,7 @@ class Logic {
     const s = this.state;
     const v = (() => {
     const tabs = [["profile", "Profile"], ["security", "Password"], ["notif", "Notifications"]].map(([k, label]) => ({ label, on: s.t === k ? 'true' : 'false', bg: s.t === k ? 'var(--inv)' : 'transparent', fg: s.t === k ? 'var(--inv-fg)' : 'var(--mut)', bd: s.t === k ? 'var(--inv)' : 'var(--line)', led: s.t === k ? 'var(--rc)' : 'var(--line)', pick: () => this.setState({ t: k }) }));
-    return { tabs, isProfile: s.t === 'profile', isSecurity: s.t === 'security', isNotif: s.t === 'notif', notifs: ['New lessons in my courses', 'Quiz and assignment results', 'Special offers and course updates', 'Certificate issued'] };
+    return { tabs, isProfile: s.t === 'profile', isSecurity: s.t === 'security', isNotif: s.t === 'notif', notifs: ['New lessons in my courses', 'Quiz and assignment results', 'Special offers and course updates', 'Certificate issued'], keys: ['lessons', 'results', 'offers', 'certificates'] };
     })();
     const light = (s.theme || 'light') === 'light';
     return Object.assign(v, { theme: light ? 'light' : 'dark', isLight: light, isDark: !light, themeLabel: light ? 'Switch to dark mode' : 'Switch to light mode', toggleTheme: () => this.setState({ theme: light ? 'dark' : 'light' }) });
@@ -30,6 +32,11 @@ export default function ProfileScreen(props) {
   const [state, setRaw] = useState(INITIAL_STATE);
   const setState = (patch) => setRaw((s) => ({ ...s, ...(typeof patch === 'function' ? patch(s) : patch) }));
   const v = new Logic(state, setState, props).renderVals();
+  const [pState, pAction, pBusy] = useActionState(updateProfile, null);
+  const [wState, wAction, wBusy] = useActionState(changePassword, null);
+  const P = props.profile;
+  const [prefs, setPrefs] = useState(P?.notify || {});
+  const [photo, setPhoto] = useState(null);
   return (
     <>
       <div className="th" data-theme={v.theme} style={{ "width": "100%", "overflowX": "hidden", "background": "var(--bg)", "color": "var(--fg)", "minHeight": "100vh" }}>
@@ -215,47 +222,59 @@ export default function ProfileScreen(props) {
             {v.isProfile ? (
               <>
                 <div className="two">
-                  <form className="main panel" aria-label="Profile" style={{ "padding": "26px", "display": "grid", "gridTemplateColumns": "repeat(auto-fit, minmax(220px, 1fr))", "gap": "16px" }}>
+                  <form className="main panel" aria-label="Profile" action={pAction} style={{ "padding": "26px", "display": "grid", "gridTemplateColumns": "repeat(auto-fit, minmax(220px, 1fr))", "gap": "16px" }}>
                     <div style={{ "gridColumn": "1 / -1", "display": "flex", "gap": "16px", "alignItems": "center" }}>
-                      <span style={{ "width": "72px", "height": "72px", "borderRadius": "50%", "background": "#2CCBF5", "color": "#060B1F", "display": "grid", "placeItems": "center", "font": "700 26px 'Outfit', sans-serif" }}>
-                        AV
+                      <span style={{ "width": "72px", "height": "72px", "borderRadius": "50%", "background": "#2CCBF5", "color": "#060B1F", "display": "grid", "placeItems": "center", "font": "700 26px 'Outfit', sans-serif", "overflow": "hidden" }}>
+                        {photo || P?.avatar_url ? <img src={photo || P.avatar_url} alt="" style={{ "width": "100%", "height": "100%", "objectFit": "cover" }} /> : (props.me?.initials || 'AV')}
                       </span>
-                      <button type="button" className="btn btn-ghost btn-sm">
+                      <label className="btn btn-ghost btn-sm" style={{ "cursor": "pointer" }}>
                         Change photo
-                      </button>
+                        <input type="file" name="avatar" accept="image/*" hidden onChange={(e) => { const f = e.target.files?.[0]; if (f) setPhoto(URL.createObjectURL(f)); }} />
+                      </label>
                     </div>
                     <div>
                       <label className="lbl" htmlFor="p-f">
                         First name
                       </label>
-                      <input id="p-f" className="input" type="text" defaultValue="[First]" />
+                      <input id="p-f" name="first" className="input" type="text" defaultValue={P ? P.first : "[First]"} required />
                     </div>
                     <div>
                       <label className="lbl" htmlFor="p-l">
                         Last name
                       </label>
-                      <input id="p-l" className="input" type="text" defaultValue="[Last]" />
+                      <input id="p-l" name="last" className="input" type="text" defaultValue={P ? P.last : "[Last]"} />
                     </div>
                     <div>
                       <label className="lbl" htmlFor="p-e">
                         Email
                       </label>
-                      <input id="p-e" className="input" type="email" defaultValue="[email]" />
+                      <input id="p-e" className="input" type="email" defaultValue={P ? P.email : "[email]"} readOnly={Boolean(P)} title="Contact us to change your login email" />
                     </div>
                     <div>
                       <label className="lbl" htmlFor="p-p">
                         WhatsApp
                       </label>
-                      <input id="p-p" className="input" type="tel" defaultValue="+234" />
+                      <input id="p-p" name="phone" className="input" type="tel" defaultValue={P ? (P.phone || '') : "+234"} placeholder="+234" />
                     </div>
                     <div style={{ "gridColumn": "1 / -1" }}>
                       <label className="lbl" htmlFor="p-b">
                         About you
                       </label>
-                      <textarea id="p-b" className="input" rows="3" style={{ "padding": "12px 16px" }} defaultValue="[Short bio]" />
+                      <textarea id="p-b" name="bio" className="input" rows="3" style={{ "padding": "12px 16px" }} defaultValue={P ? (P.bio || '') : "[Short bio]"} />
                     </div>
-                    <button type="button" className="btn btn-cyan" style={{ "justifySelf": "start" }}>
-                      Save changes
+                    {P && P.role !== 'student' ? (
+                    <div style={{ "gridColumn": "1 / -1" }}>
+                      <label className="lbl" htmlFor="p-h">
+                        Headline (shown on your courses)
+                      </label>
+                      <input id="p-h" name="headline" className="input" type="text" defaultValue={P.headline || ''} placeholder="Visa consultant, 8 years at Flymatas" />
+                    </div>
+                    ) : null}
+                    <div style={{ "gridColumn": "1 / -1" }}>
+                      <FormNote state={pState} />
+                    </div>
+                    <button type="submit" className="btn btn-cyan" disabled={pBusy} style={{ "justifySelf": "start", "border": 0, "cursor": "pointer" }}>
+                      {pBusy ? 'Saving…' : 'Save changes'}
                     </button>
                   </form>
                   <div className="side panel" style={{ "padding": "22px", "display": "flex", "flexDirection": "column", "gap": "10px" }}>
@@ -263,7 +282,7 @@ export default function ProfileScreen(props) {
                       Name on certificates
                     </span>
                     <span className="h" style={{ "fontSize": "22px" }}>
-                      [First Last]
+                      {P ? P.full_name || '—' : '[First Last]'}
                     </span>
                     <span className="muted" style={{ "fontSize": "14px" }}>
                       Check the spelling: this is printed on every certificate you earn.
@@ -275,27 +294,30 @@ export default function ProfileScreen(props) {
             {" "}
             {v.isSecurity ? (
               <>
-                <form className="panel" aria-label="Password" style={{ "padding": "26px", "display": "grid", "gridTemplateColumns": "repeat(auto-fit, minmax(220px, 1fr))", "gap": "16px", "maxWidth": "760px" }}>
+                <form className="panel" aria-label="Password" action={wAction} style={{ "padding": "26px", "display": "grid", "gridTemplateColumns": "repeat(auto-fit, minmax(220px, 1fr))", "gap": "16px", "maxWidth": "760px" }}>
                   <div style={{ "gridColumn": "1 / -1" }}>
                     <label className="lbl" htmlFor="pw0">
                       Current password
                     </label>
-                    <input id="pw0" className="input" type="password" />
+                    <input id="pw0" name="current" className="input" type="password" autoComplete="current-password" required />
                   </div>
                   <div>
                     <label className="lbl" htmlFor="pw1">
                       New password
                     </label>
-                    <input id="pw1" className="input" type="password" />
+                    <input id="pw1" name="next" className="input" type="password" autoComplete="new-password" minLength={8} required />
                   </div>
                   <div>
                     <label className="lbl" htmlFor="pw2">
                       Confirm new password
                     </label>
-                    <input id="pw2" className="input" type="password" />
+                    <input id="pw2" name="confirm" className="input" type="password" autoComplete="new-password" minLength={8} required />
                   </div>
-                  <button type="button" className="btn btn-cyan" style={{ "justifySelf": "start" }}>
-                    Update password
+                  <div style={{ "gridColumn": "1 / -1" }}>
+                    <FormNote state={wState} />
+                  </div>
+                  <button type="submit" className="btn btn-cyan" disabled={wBusy} style={{ "justifySelf": "start", "border": 0, "cursor": "pointer" }}>
+                    {wBusy ? 'Updating…' : 'Update password'}
                   </button>
                 </form>
               </>
@@ -310,7 +332,7 @@ export default function ProfileScreen(props) {
                         <span>
                           {n}
                         </span>
-                        <input type="checkbox" defaultChecked style={{ "width": "22px", "height": "22px", "accentColor": "#2CCBF5" }} />
+                        <input type="checkbox" checked={P ? prefs[v.keys[__i9]] !== false : undefined} defaultChecked={P ? undefined : true} onChange={P ? (e) => { const nx = { ...prefs, [v.keys[__i9]]: e.target.checked }; setPrefs(nx); saveNotifications(nx); } : undefined} style={{ "width": "22px", "height": "22px", "accentColor": "#2CCBF5" }} />
                       </label>
                     </Fragment>
                   ))}

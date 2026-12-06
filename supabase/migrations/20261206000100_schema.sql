@@ -14,6 +14,7 @@ create table public.profiles (
   headline    text,
   bio         text,
   role        text not null default 'student' check (role in ('student','tutor','admin')),
+  notify      jsonb not null default '{"lessons":true,"results":true,"offers":true,"certificates":true}'::jsonb,
   created_at  timestamptz not null default now(),
   updated_at  timestamptz not null default now()
 );

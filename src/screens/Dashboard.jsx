@@ -2,6 +2,7 @@
 
 import { Fragment, useState } from 'react';
 import Link from 'next/link';
+import { signOut } from '@/app/actions/auth';
 
 // Screen converted from the Dashboard design. State and derived values mirror the design's logic.
 const INITIAL_STATE = {"theme": "light"};
@@ -19,6 +20,8 @@ class Logic {
     const v = (() => {
     const G = [['VIS-101', 'Visa Application and Documentation Masterclass', 62, '#2CCBF5', 'In flight · 4h left'], ['POF-102', 'How Proof of Fund Works – Masterclass', 100, '#FD6886', 'Landed · certified'], ['JPA-201', 'Flymatas Japa Companion Masterclass', 18, '#5B8BEA', 'Taxiing · 3h 25m left']];
     const C = 2 * Math.PI * 50;
+    const D = this.props.dash;
+    if (D) return { D, gauges: D.gauges.map(({ code, title, p, color, status, href }) => ({ code, title, color, status, href, pct: p + '%', dash: (C * p / 100).toFixed(1) + ' ' + C.toFixed(1) })) };
     return { gauges: G.map(([code, title, p, color, status]) => ({ code, title, color, status, pct: p + '%', dash: (C * p / 100).toFixed(1) + ' ' + C.toFixed(1) })) };
     })();
     const light = (s.theme || 'light') === 'light';
@@ -88,12 +91,18 @@ export default function DashboardScreen(props) {
                   </span>
                 </Link>
                 {" "}
+                {v.D ? (
+                  <form action={signOut} style={{ "display": "contents" }}>
+                    <button type="submit" className="btn btn-ghost" style={{ "cursor": "pointer" }}>Log out</button>
+                  </form>
+                ) : (
                 <Link className="btn btn-ghost" href="/login">
                   Log in
                 </Link>
+                )}
                 {" "}
-                <Link className="btn btn-cyan" href="/login">
-                  Sign up
+                <Link className="btn btn-cyan" href={v.D ? '/dashboard/courses' : '/login'}>
+                  {v.D ? 'My courses' : 'Sign up'}
                 </Link>
               </div>
               <div className="mob" style={{ "gap": "8px", "alignItems": "center" }}>
@@ -154,19 +163,19 @@ export default function DashboardScreen(props) {
           <div className="wrap" style={{ "position": "relative", "zIndex": "4", "paddingTop": "28px", "display": "flex", "flexWrap": "wrap", "justifyContent": "space-between", "alignItems": "flex-end", "gap": "20px" }}>
             <div>
               <span className="mono" style={{ "color": "var(--ink)" }}>
-                Flight deck · example data
+                {v.D ? 'Flight deck' : 'Flight deck · example data'}
               </span>
               <h1 className="h hero-h" style={{ "fontSize": "72px", "marginTop": "10px" }}>
-                {"Good afternoon, "}
+                {v.D ? `${v.D.greeting}, ` : "Good afternoon, "}
                 <em className="acc">
-                  [Name].
+                  {v.D ? `${v.D.first}.` : '[Name].'}
                 </em>
               </h1>
             </div>
             <div className="panel" style={{ "padding": "16px 20px", "display": "flex", "gap": "28px" }}>
               <div>
                 <div className="h" style={{ "fontSize": "32px" }}>
-                  3
+                  {v.D ? v.D.stats.enrolled : '3'}
                 </div>
                 <div className="mono muted">
                   Enrolled
@@ -174,7 +183,7 @@ export default function DashboardScreen(props) {
               </div>
               <div>
                 <div className="h" style={{ "fontSize": "32px" }}>
-                  1
+                  {v.D ? v.D.stats.completed : '1'}
                 </div>
                 <div className="mono muted">
                   Completed
@@ -182,15 +191,15 @@ export default function DashboardScreen(props) {
               </div>
               <div>
                 <div className="h" style={{ "fontSize": "32px" }}>
-                  11h
+                  {v.D ? v.D.stats.lessons : '11h'}
                 </div>
                 <div className="mono muted">
-                  Time learned
+                  {v.D ? 'Lessons done' : 'Time learned'}
                 </div>
               </div>
               <div>
                 <div className="h" style={{ "fontSize": "32px" }}>
-                  1
+                  {v.D ? v.D.stats.certs : '1'}
                 </div>
                 <div className="mono muted">
                   Certificate
@@ -199,22 +208,32 @@ export default function DashboardScreen(props) {
             </div>
           </div>
         </section>
+{(() => { const R = v.D ? v.D.resume : null; if (v.D && !R) return (
+        <section className="wrap" style={{ "paddingTop": "36px" }}>
+          <div className="panel" style={{ "padding": "30px", "display": "flex", "flexDirection": "column", "gap": "12px" }}>
+            <span className="mono" style={{ "color": "var(--ink)" }}>Ready for take-off</span>
+            <h2 className="h" style={{ "fontSize": "32px" }}>{v.D?.hasCourses ? 'All caught up. Well done!' : 'Pick your first course'}</h2>
+            <span className="muted">{v.D?.hasCourses ? 'You have finished every lesson you own. Claim certificates or pick a new course.' : 'Browse the courses and enrol. Your progress will show here.'}</span>
+            <Link className="btn btn-cyan" href="/courses" style={{ "alignSelf": "flex-start" }}>Browse courses</Link>
+          </div>
+        </section>
+); return (
         <section className="wrap" style={{ "paddingTop": "36px" }}>
           <div className="panel" style={{ "padding": "0", "overflow": "hidden", "display": "flex", "flexWrap": "wrap", "boxShadow": "0 0 0 1px rgba(44,203,245,.3)" }}>
             <div style={{ "flex": "999 1 520px", "padding": "30px", "display": "flex", "flexDirection": "column", "gap": "14px" }}>
               <span className="mono" style={{ "color": "var(--ink)" }}>
-                Resume flight · VIS-101
+                {R ? `Resume flight · ${R.code}` : 'Resume flight · VIS-101'}
               </span>
               <h2 className="h" style={{ "fontSize": "36px" }}>
-                Visa Application and Documentation Masterclass
+                {R ? R.title : 'Visa Application and Documentation Masterclass'}
               </h2>
               <span className="muted">
-                Module 4 · Lesson 2: Consistency across documents
+                {R ? R.where : 'Module 4 · Lesson 2: Consistency across documents'}
               </span>
-              <div style={{ "position": "relative", "height": "34px", "marginTop": "6px" }} aria-label="62% complete">
+              <div style={{ "position": "relative", "height": "34px", "marginTop": "6px" }} aria-label={`${R ? R.pct : 62}% complete`}>
                 <div style={{ "position": "absolute", "left": "0", "right": "0", "top": "16px", "borderTop": "2px dashed var(--line)" }}></div>
-                <div style={{ "position": "absolute", "left": "0", "top": "15px", "width": "62%", "height": "4px", "background": "#2CCBF5", "borderRadius": "4px", "boxShadow": "0 0 12px #2CCBF5" }}></div>
-                <div style={{ "position": "absolute", "left": "62%", "top": "0", "transform": "translateX(-50%) scale(.45)", "transformOrigin": "center" }}>
+                <div style={{ "position": "absolute", "left": "0", "top": "15px", "width": `${R ? R.pct : 62}%`, "height": "4px", "background": "#2CCBF5", "borderRadius": "4px", "boxShadow": "0 0 12px #2CCBF5" }}></div>
+                <div style={{ "position": "absolute", "left": `${R ? R.pct : 62}%`, "top": "0", "transform": "translateX(-50%) scale(.45)", "transformOrigin": "center" }}>
                   <svg width="120" height="44" viewBox="0 0 240 88" aria-hidden="true" style={{ "display": "block", "transform": "rotate(0deg)" }}>
                     <path d="M120 44 L84 6 L104 6 L156 40 Z" fill="#C9D6F5"></path>
                     <path d="M20 40 L8 12 L30 12 L58 36 Z" fill="#FDFDFA"></path>
@@ -229,13 +248,13 @@ export default function DashboardScreen(props) {
                   LOS · Start
                 </span>
                 <span style={{ "color": "var(--ink)" }}>
-                  62% · 4h left
+                  {R ? `${R.pct}% · ${R.left}` : '62% · 4h left'}
                 </span>
                 <span>
                   Certified
                 </span>
               </div>
-              <Link className="btn btn-cyan" href="/learn" style={{ "alignSelf": "flex-start" }}>
+              <Link className="btn btn-cyan" href={R ? R.href : '/learn'} style={{ "alignSelf": "flex-start" }}>
                 {"Continue lesson "}
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   <path d="M7 4l13 8-13 8V4z"></path>
@@ -247,14 +266,15 @@ export default function DashboardScreen(props) {
                 Up next
               </span>
               <span style={{ "fontWeight": "600" }}>
-                Practice: a full sample form
+                {R ? R.nextTitle : 'Practice: a full sample form'}
               </span>
               <span className="mono muted">
-                30m · Module 4
+                {R ? R.nextMeta : '30m · Module 4'}
               </span>
             </div>
           </div>
         </section>
+); })()}
         <section className="wrap" style={{ "paddingTop": "36px" }}>
           <h2 className="h" style={{ "fontSize": "32px", "marginBottom": "18px" }}>
             Instruments
@@ -263,7 +283,7 @@ export default function DashboardScreen(props) {
             {(v.gauges || []).map((g, __i6) => (
               <Fragment key={__i6}>
                 {" "}
-                <Link href="/learn" className="panel lift" style={{ "textDecoration": "none", "color": "var(--fg)", "padding": "22px", "display": "flex", "gap": "18px", "alignItems": "center" }}>
+                <Link href={g.href || "/learn"} className="panel lift" style={{ "textDecoration": "none", "color": "var(--fg)", "padding": "22px", "display": "flex", "gap": "18px", "alignItems": "center" }}>
                   <svg width="120" height="120" viewBox="0 0 120 120" role="img" aria-label={`${g.pct} complete`}>
                     <circle cx="60" cy="60" r="50" fill="none" strokeWidth="10" className="gauge-track"></circle>
                     <circle cx="60" cy="60" r="50" fill="none" stroke={g.color} strokeWidth="10" strokeLinecap="round" strokeDasharray={g.dash} transform="rotate(-90 60 60)"></circle>
@@ -294,6 +314,26 @@ export default function DashboardScreen(props) {
               <h2 className="h" style={{ "fontSize": "26px" }}>
                 Certificates
               </h2>
+{v.D ? (v.D.certs.length ? v.D.certs.map((c, k) => (
+              <Link key={k} href={c.href} className="lift" style={{ "textDecoration": "none", "color": "#0B1A4D", "background": "#F2F8FF", "borderRadius": "14px", "padding": "18px", "display": "flex", "gap": "14px", "alignItems": "center" }}>
+                <span style={{ "color": "#255BD9" }}>
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M12 15a6 6 0 1 0 0-12 6 6 0 0 0 0 12zM8.5 14L7 22l5-3 5 3-1.5-8"></path>
+                  </svg>
+                </span>
+                <span style={{ "flex": "1 1 auto" }}>
+                  <span className="mono" style={{ "color": "#4B5B8C" }}>
+                    {c.code} · Completed
+                  </span>
+                  <span style={{ "display": "block", "fontWeight": "700" }}>
+                    {c.title}
+                  </span>
+                </span>
+                <span className="mono" style={{ "color": "#255BD9" }}>
+                  View
+                </span>
+              </Link>
+)) : <span className="muted">Finish a course to earn your first certificate.</span>) : (
               <Link href="/certificate" className="lift" style={{ "textDecoration": "none", "color": "#0B1A4D", "background": "#F2F8FF", "borderRadius": "14px", "padding": "18px", "display": "flex", "gap": "14px", "alignItems": "center" }}>
                 <span style={{ "color": "#255BD9" }}>
                   <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -312,11 +352,32 @@ export default function DashboardScreen(props) {
                   View
                 </span>
               </Link>
+)}
             </div>
             <div className="panel" style={{ "padding": "26px", "display": "flex", "flexDirection": "column", "gap": "14px" }}>
               <h2 className="h" style={{ "fontSize": "26px" }}>
                 Recommended for you
               </h2>
+{v.D ? (
+<>
+              {v.D.recs.map((r, k) => (
+              <Link key={k} href={r.href} style={{ "textDecoration": "none", "color": "var(--fg)", "display": "flex", "justifyContent": "space-between", "gap": "12px", "padding": "12px 0", "borderBottom": k < v.D.recs.length - 1 ? "1px solid var(--line)" : "0" }}>
+                <span>
+                  <span className="mono" style={{ "color": "#F5B82C" }}>
+                    {r.meta}
+                  </span>
+                  <span style={{ "display": "block", "fontWeight": "600" }}>
+                    {r.title}
+                  </span>
+                </span>
+                <span className="h" style={{ "fontSize": "20px" }}>
+                  {r.price}
+                </span>
+              </Link>
+              ))}
+</>
+) : (
+<>
               <Link href="/courses/detail" style={{ "textDecoration": "none", "color": "var(--fg)", "display": "flex", "justifyContent": "space-between", "gap": "12px", "padding": "12px 0", "borderBottom": "1px solid var(--line)" }}>
                 <span>
                   <span className="mono" style={{ "color": "#F5B82C" }}>
@@ -343,6 +404,8 @@ export default function DashboardScreen(props) {
                   $28
                 </span>
               </Link>
+</>
+)}
             </div>
           </div>
         </section>

@@ -1,10 +1,12 @@
 "use client";
 
-import { Fragment, useState } from 'react';
+import { Fragment, useState, useActionState } from 'react';
+import FormNote from '@/components/FormNote';
+import { signIn, signUp, applyToTeach, requestPasswordReset } from '@/app/actions/auth';
 import Link from 'next/link';
 
 // Screen converted from the Auth design. State and derived values mirror the design's logic.
-const INITIAL_STATE = {"tab": "login", "theme": "light"};
+const INITIAL_STATE = {"tab": "login", "theme": "light", "forgot": false};
 
 class Logic {
   constructor(state, setState, props) {
@@ -26,9 +28,14 @@ class Logic {
 }
 
 export default function AuthScreen(props) {
-  const [state, setRaw] = useState(INITIAL_STATE);
+  const [state, setRaw] = useState(() => ({ ...INITIAL_STATE, tab: ['login', 'student', 'instructor'].includes(props.tab) ? props.tab : 'login' }));
   const setState = (patch) => setRaw((s) => ({ ...s, ...(typeof patch === 'function' ? patch(s) : patch) }));
   const v = new Logic(state, setState, props).renderVals();
+  const [loginState, loginAction, loginBusy] = useActionState(signIn, props.error === 'link' ? { error: 'That link has expired or was already used. Log in or request a new one.' } : null);
+  const [signupState, signupAction, signupBusy] = useActionState(signUp, null);
+  const [teachState, teachAction, teachBusy] = useActionState(applyToTeach, null);
+  const [resetState, resetAction, resetBusy] = useActionState(requestPasswordReset, null);
+  const next = props.next || '';
   return (
     <>
       <div className="th" data-theme={v.theme} style={{ "width": "100%", "overflowX": "hidden", "background": "var(--bg)", "color": "var(--fg)", "minHeight": "100vh" }}>
@@ -82,7 +89,8 @@ export default function AuthScreen(props) {
               </div>
               {v.isLogin ? (
                 <>
-                  <form aria-label="Log in" style={{ "display": "flex", "flexDirection": "column", "gap": "16px" }}>
+                  <form aria-label="Log in" action={state.forgot ? resetAction : loginAction} style={{ "display": "flex", "flexDirection": "column", "gap": "16px" }}>
+                    <input type="hidden" name="next" value={next} />
                     <h2 className="h" style={{ "fontSize": "36px" }}>
                       {"Welcome "}
                       <em className="acc">
@@ -91,34 +99,38 @@ export default function AuthScreen(props) {
                     </h2>
                     <div>
                       <label className="lbl" htmlFor="a-user">
-                        Username or email
+                        Email
                       </label>
-                      <input id="a-user" className="input" type="text" autoComplete="username" />
+                      <input id="a-user" name="email" className="input" type="email" autoComplete="email" required />
                     </div>
+                    {!state.forgot ? (
                     <div>
                       <label className="lbl" htmlFor="a-pass">
                         Password
                       </label>
-                      <input id="a-pass" className="input" type="password" autoComplete="current-password" />
+                      <input id="a-pass" name="password" className="input" type="password" autoComplete="current-password" required />
                     </div>
+                    ) : null}
                     <div style={{ "display": "flex", "justifyContent": "space-between", "alignItems": "center", "fontSize": "14px" }}>
                       <label style={{ "display": "flex", "gap": "8px", "alignItems": "center" }}>
                         <input type="checkbox" style={{ "width": "18px", "height": "18px", "accentColor": "#2CCBF5" }} />
                         Keep me signed in
                       </label>
-                      <a href="#">
-                        Forgot password?
-                      </a>
+                      <button type="button" onClick={() => setState({ forgot: !state.forgot })} style={{ "background": "none", "border": 0, "padding": 0, "font": "inherit", "color": "var(--ink)", "cursor": "pointer", "textDecoration": "underline" }}>
+                        {state.forgot ? 'Back to log in' : 'Forgot password?'}
+                      </button>
                     </div>
-                    <Link className="btn btn-cyan" href="/dashboard">
-                      Log in
-                    </Link>
+                    <FormNote state={state.forgot ? resetState : loginState} />
+                    <button type="submit" className="btn btn-cyan" disabled={loginBusy || resetBusy} style={{ "border": 0, "cursor": "pointer" }}>
+                      {state.forgot ? (resetBusy ? 'Sending…' : 'Send reset link') : (loginBusy ? 'Logging in…' : 'Log in')}
+                    </button>
                   </form>
                 </>
               ) : null}
               {v.isStudent ? (
                 <>
-                  <form aria-label="Student registration" style={{ "display": "flex", "flexDirection": "column", "gap": "14px" }}>
+                  <form aria-label="Student registration" action={signupAction} style={{ "display": "flex", "flexDirection": "column", "gap": "14px" }}>
+                    <input type="hidden" name="next" value={next} />
                     <h2 className="h" style={{ "fontSize": "36px" }}>
                       {"Start "}
                       <em className="acc">
@@ -130,42 +142,43 @@ export default function AuthScreen(props) {
                         <label className="lbl" htmlFor="s-first">
                           First name
                         </label>
-                        <input id="s-first" className="input" type="text" autoComplete="given-name" />
+                        <input id="s-first" name="first" className="input" type="text" autoComplete="given-name" required />
                       </div>
                       <div>
                         <label className="lbl" htmlFor="s-last">
                           Last name
                         </label>
-                        <input id="s-last" className="input" type="text" autoComplete="family-name" />
+                        <input id="s-last" name="last" className="input" type="text" autoComplete="family-name" />
                       </div>
                     </div>
                     <div>
                       <label className="lbl" htmlFor="s-email">
                         Email
                       </label>
-                      <input id="s-email" className="input" type="email" autoComplete="email" />
+                      <input id="s-email" name="email" className="input" type="email" autoComplete="email" defaultValue={props.email || ""} required />
                     </div>
                     <div>
                       <label className="lbl" htmlFor="s-phone">
                         WhatsApp number
                       </label>
-                      <input id="s-phone" className="input" type="tel" placeholder="+234" />
+                      <input id="s-phone" name="phone" className="input" type="tel" placeholder="+234" />
                     </div>
                     <div>
                       <label className="lbl" htmlFor="s-pass">
                         Password
                       </label>
-                      <input id="s-pass" className="input" type="password" autoComplete="new-password" />
+                      <input id="s-pass" name="password" className="input" type="password" autoComplete="new-password" minLength={8} required />
                     </div>
-                    <Link className="btn btn-cyan" href="/dashboard">
-                      Create student account
-                    </Link>
+                    <FormNote state={signupState} />
+                    <button type="submit" className="btn btn-cyan" disabled={signupBusy} style={{ "border": 0, "cursor": "pointer" }}>
+                      {signupBusy ? 'Creating your account…' : 'Create student account'}
+                    </button>
                   </form>
                 </>
               ) : null}
               {v.isInstructor ? (
                 <>
-                  <form aria-label="Instructor registration" style={{ "display": "flex", "flexDirection": "column", "gap": "14px" }}>
+                  <form aria-label="Instructor registration" action={teachAction} style={{ "display": "flex", "flexDirection": "column", "gap": "14px" }}>
                     <h2 className="h" style={{ "fontSize": "36px" }}>
                       {"Teach on the "}
                       <em className="acc">
@@ -176,19 +189,19 @@ export default function AuthScreen(props) {
                       <label className="lbl" htmlFor="i-name">
                         Full name
                       </label>
-                      <input id="i-name" className="input" type="text" autoComplete="name" />
+                      <input id="i-name" name="name" className="input" type="text" autoComplete="name" required />
                     </div>
                     <div>
                       <label className="lbl" htmlFor="i-email">
                         Email
                       </label>
-                      <input id="i-email" className="input" type="email" autoComplete="email" />
+                      <input id="i-email" name="email" className="input" type="email" autoComplete="email" required />
                     </div>
                     <div>
                       <label className="lbl" htmlFor="i-exp">
                         Your area
                       </label>
-                      <select id="i-exp" className="input">
+                      <select id="i-exp" name="expertise" className="input">
                         <option>
                           Visa and documentation
                         </option>
@@ -213,11 +226,12 @@ export default function AuthScreen(props) {
                       <label className="lbl" htmlFor="i-about">
                         Experience
                       </label>
-                      <textarea id="i-about" className="input" rows="3" style={{ "padding": "12px 16px" }} />
+                      <textarea id="i-about" name="about" className="input" rows="3" style={{ "padding": "12px 16px" }} />
                     </div>
-                    <Link className="btn btn-cyan" href="/dashboard">
-                      Apply to teach
-                    </Link>
+                    <FormNote state={teachState} />
+                    <button type="submit" className="btn btn-cyan" disabled={teachBusy} style={{ "border": 0, "cursor": "pointer" }}>
+                      {teachBusy ? 'Sending…' : 'Apply to teach'}
+                    </button>
                   </form>
                 </>
               ) : null}

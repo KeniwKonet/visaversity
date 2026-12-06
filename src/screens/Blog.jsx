@@ -17,6 +17,7 @@ class Logic {
   renderVals() {
     const s = this.state;
     const v = (() => {
+    if (this.props.posts) return { posts: this.props.posts };
     return { posts: [
       { tag: 'How-to', bg: '#E7F0FF', meta: 'Students · Guide', t: 'How to start a course as a student', x: 'Register, pick a course, pay in naira or dollars and start learning in minutes.' },
       { tag: 'Tutors', bg: '#FFF2D9', meta: 'Tutors · Guide', t: 'How to create your course as a tutor', x: 'Plan your modules, upload lessons, add quizzes and submit for review.' },
@@ -160,20 +161,30 @@ export default function BlogScreen(props) {
             <span className="mono" style={{ "color": "var(--ink)" }}>
               Blog
             </span>
-            <h1 className="h hero-h" style={{ "fontSize": "80px" }}>
-              News and guides
+            <h1 className="h hero-h" style={{ "fontSize": props.post ? "56px" : "80px" }}>
+              {props.post ? props.post.title : 'News and guides'}
             </h1>
             <p className="muted" style={{ "margin": "0", "fontSize": "18px", "lineHeight": "1.6", "maxWidth": "660px" }}>
-              Guides for students and tutors, course news and travel-career tips from the Flymatas team.
+              {props.post ? props.post.meta : 'Guides for students and tutors, course news and travel-career tips from the Flymatas team.'}
             </p>
           </div>
         </section>
+        {props.post ? (
+        <section className="wrap" style={{ "paddingTop": "56px" }}>
+          <article className="panel" style={{ "padding": "32px", "maxWidth": "760px", "fontSize": "18px", "lineHeight": "1.75" }}>
+            {(props.post.body || props.post.excerpt || '').split(/\n{2,}/).map((para, i) => (
+              <p key={i} style={{ "margin": "0 0 18px" }}>{para}</p>
+            ))}
+            <Link href="/blog" className="btn btn-ghost" style={{ "marginTop": "8px" }}>All posts</Link>
+          </article>
+        </section>
+        ) : (
         <section className="wrap" style={{ "paddingTop": "56px" }}>
           <div className="g3">
             {(v.posts || []).map((p, __i6) => (
               <Fragment key={__i6}>
                 {" "}
-                <Link href="/blog" className="panel lift" style={{ "textDecoration": "none", "color": "var(--fg)", "overflow": "hidden", "display": "flex", "flexDirection": "column" }}>
+                <Link href={p.href || "/blog"} className="panel lift" style={{ "textDecoration": "none", "color": "var(--fg)", "overflow": "hidden", "display": "flex", "flexDirection": "column" }}>
                   <span aria-hidden="true" style={{ "display": "flex", "alignItems": "flex-end", "aspectRatio": "16 / 8", "padding": "16px", "backgroundColor": p.bg }}>
                     <span style={{ "font": "600 13px 'Outfit', sans-serif", "color": "#3A4256", "background": "#FFFFFF", "padding": "5px 10px", "borderRadius": "999px" }}>
                       {p.tag}
@@ -196,6 +207,7 @@ export default function BlogScreen(props) {
             ))}
           </div>
         </section>
+        )}
         <footer id="contact" style={{ "margin": "96px 0 0", "borderRadius": "0", "background": "#0C0D12", "--bg": "#0C0D11", "--card": "#1A1B21", "--sunk": "#24252C", "--fg": "#FDFDFA", "--mut": "#A3A7B5", "--line": "rgba(255,255,255,.14)", "--ink": "#2CCBF5", "color": "var(--fg)" }}>
           <div className="wrap" style={{ "paddingTop": "64px", "paddingBottom": "40px", "display": "flex", "flexDirection": "column", "gap": "44px" }}>
             <div className="g4" style={{ "gap": "32px" }}>
@@ -212,13 +224,13 @@ export default function BlogScreen(props) {
                 <Link href="/courses" style={{ "color": "var(--fg)" }}>
                   All courses
                 </Link>
-                <Link href="/login" style={{ "color": "var(--fg)" }}>
+                <Link href="/login?tab=student" style={{ "color": "var(--fg)" }}>
                   Student registration
                 </Link>
-                <Link href="/login" style={{ "color": "var(--fg)" }}>
+                <Link href="/login?tab=instructor" style={{ "color": "var(--fg)" }}>
                   Become an instructor
                 </Link>
-                <Link href="/checkout" style={{ "color": "var(--fg)" }}>
+                <Link href="/blog" style={{ "color": "var(--fg)" }}>
                   How to buy a course
                 </Link>
                 <Link href="/verify" style={{ "color": "var(--fg)" }}>

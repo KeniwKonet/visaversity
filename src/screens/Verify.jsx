@@ -1,10 +1,12 @@
 "use client";
 
 import { Fragment, useState } from 'react';
+import FormNote from '@/components/FormNote';
+import { verifyCertificate } from '@/app/actions/public';
 import Link from 'next/link';
 
 // Screen converted from the Verify design. State and derived values mirror the design's logic.
-const INITIAL_STATE = {"checked": true, "theme": "light"};
+const INITIAL_STATE = {"checked": true, "theme": "light", "code": "", "res": null, "busy": false};
 
 class Logic {
   constructor(state, setState, props) {
@@ -17,7 +19,10 @@ class Logic {
   renderVals() {
     const s = this.state;
     const v = (() => {
-    return { checked: s.checked, check: () => this.setState({ checked: true }) };
+    const R = s.res;
+    return { checked: R ? Boolean(R.ok) : (s.checked && !this.props.live), res: R,
+      cert: R?.ok ? { holder: R.cert.holder, course: R.cert.course, issued: new Date(R.cert.issued_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }), valid: R.cert.valid, href: `/certificate?code=${encodeURIComponent(R.cert.code)}` } : null,
+      check: async () => { if (!this.props.live) return this.setState({ checked: true }); this.setState({ busy: true }); const r = await verifyCertificate(s.code); this.setState({ res: r.demo ? null : r, busy: false, checked: true }); } };
     })();
     const light = (s.theme || 'light') === 'light';
     return Object.assign(v, { theme: light ? 'light' : 'dark', isLight: light, isDark: !light, themeLabel: light ? 'Switch to dark mode' : 'Switch to light mode', toggleTheme: () => this.setState({ theme: light ? 'dark' : 'light' }) });
@@ -25,7 +30,7 @@ class Logic {
 }
 
 export default function VerifyScreen(props) {
-  const [state, setRaw] = useState(INITIAL_STATE);
+  const [state, setRaw] = useState(() => ({ ...INITIAL_STATE, code: props.code || '' }));
   const setState = (patch) => setRaw((s) => ({ ...s, ...(typeof patch === 'function' ? patch(s) : patch) }));
   const v = new Logic(state, setState, props).renderVals();
   return (
@@ -170,11 +175,12 @@ export default function VerifyScreen(props) {
               <label className="lbl" htmlFor="cid">
                 Certificate ID
               </label>
-              <input id="cid" className="input" type="text" defaultValue="FAV-TAM-[0000]" style={{ "fontFamily": "'Martian Mono', monospace" }} />
+              <input id="cid" className="input" type="text" placeholder="FAV-2026-XXXXXX" value={state.code} onChange={(e) => setState({ code: e.target.value })} onKeyDown={(e) => { if (e.key === 'Enter') v.check(); }} style={{ "fontFamily": "'Martian Mono', monospace" }} />
             </div>
-            <button type="button" className="btn btn-cyan" onClick={v.check}>
-              Verify
+            <button type="button" className="btn btn-cyan" onClick={v.check} disabled={state.busy}>
+              {state.busy ? 'Checking…' : 'Verify'}
             </button>
+            {v.res?.error ? <FormNote state={v.res} style={{ "flex": "1 1 100%" }} /> : null}
           </div>
           {v.checked ? (
             <>
@@ -185,10 +191,10 @@ export default function VerifyScreen(props) {
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                       <path d="M5 12l5 5 9-10"></path>
                     </svg>
-                    {" Verified certificate"}
+                    {v.cert && !v.cert.valid ? ' Certificate revoked' : ' Verified certificate'}
                   </span>
                   <span className="h" style={{ "fontSize": "32px" }}>
-                    [Student Name]
+                    {v.cert ? v.cert.holder : '[Student Name]'}
                   </span>
                   <div style={{ "display": "grid", "gridTemplateColumns": "repeat(auto-fit, minmax(170px, 1fr))", "gap": "14px", "fontSize": "15px" }}>
                     <div>
@@ -196,15 +202,15 @@ export default function VerifyScreen(props) {
                         Programme
                       </span>
                       <div style={{ "fontWeight": "600" }}>
-                        Travel Agency Management
+                        {v.cert ? v.cert.course : 'Travel Agency Management'}
                       </div>
                     </div>
                     <div>
                       <span className="mono" style={{ "color": "#4B5B8C" }}>
-                        Duration
+                        {v.cert ? 'Certificate ID' : 'Duration'}
                       </span>
                       <div style={{ "fontWeight": "600" }}>
-                        12 weeks
+                        {v.cert ? v.res.cert.code : '12 weeks'}
                       </div>
                     </div>
                     <div>
@@ -212,7 +218,7 @@ export default function VerifyScreen(props) {
                         Issued
                       </span>
                       <div style={{ "fontWeight": "600" }}>
-                        [DATE]
+                        {v.cert ? v.cert.issued : '[DATE]'}
                       </div>
                     </div>
                     <div>
@@ -224,7 +230,7 @@ export default function VerifyScreen(props) {
                       </div>
                     </div>
                   </div>
-                  <Link href="/certificate" style={{ "color": "#255BD9", "fontWeight": "600" }}>
+                  <Link href={v.cert ? v.cert.href : '/certificate'} style={{ "color": "#255BD9", "fontWeight": "600" }}>
                     View certificate
                   </Link>
                 </div>
@@ -248,13 +254,13 @@ export default function VerifyScreen(props) {
                 <Link href="/courses" style={{ "color": "var(--fg)" }}>
                   All courses
                 </Link>
-                <Link href="/login" style={{ "color": "var(--fg)" }}>
+                <Link href="/login?tab=student" style={{ "color": "var(--fg)" }}>
                   Student registration
                 </Link>
-                <Link href="/login" style={{ "color": "var(--fg)" }}>
+                <Link href="/login?tab=instructor" style={{ "color": "var(--fg)" }}>
                   Become an instructor
                 </Link>
-                <Link href="/checkout" style={{ "color": "var(--fg)" }}>
+                <Link href="/blog" style={{ "color": "var(--fg)" }}>
                   How to buy a course
                 </Link>
                 <Link href="/verify" style={{ "color": "var(--fg)" }}>

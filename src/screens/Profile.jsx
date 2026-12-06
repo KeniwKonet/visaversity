@@ -2,6 +2,7 @@
 
 import { Fragment, useState } from 'react';
 import Link from 'next/link';
+import { signOut } from '@/app/actions/auth';
 
 // Screen converted from the Profile design. State and derived values mirror the design's logic.
 const INITIAL_STATE = {"t": "profile", "theme": "light"};
@@ -96,16 +97,23 @@ export default function ProfileScreen(props) {
             <div className="who">
               <span style={{ "fontSize": "13px", "lineHeight": "1.25" }}>
                 <strong style={{ "display": "block" }}>
-                  [User name]
+                  {props.me?.name || 'Demo user'}
                 </strong>
                 <span className="muted">
                   Student
                 </span>
               </span>
               <span style={{ "width": "44px", "height": "44px", "borderRadius": "50%", "background": "#2CCBF5", "color": "#0C0D11", "display": "grid", "placeItems": "center", "font": "700 14px 'Outfit', sans-serif" }}>
-                AV
+                {props.me?.initials || 'AV'}
               </span>
             </div>
+            <form action={signOut} style={{ "display": "contents" }}>
+              <button type="submit" className="circ" aria-label="Log out" title="Log out">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h11"></path>
+                </svg>
+              </button>
+            </form>
           </header>
           <div className="headrow">
             <div style={{ "display": "flex", "gap": "16px", "alignItems": "center", "minWidth": "0" }}>
@@ -123,6 +131,22 @@ export default function ProfileScreen(props) {
                 </h1>
               </div>
             </div>
+            {props.stats ? (
+            <div className="stats" aria-label="Summary">
+              {props.stats.map((st, i) => (
+                <div className="stat" key={i}>
+                  <b>
+                    {st.value}
+                  </b>
+                  <span>
+                    {st.top}
+                    <br />
+                    {st.bottom}
+                  </span>
+                </div>
+              ))}
+            </div>
+            ) : (
             <div className="stats" aria-label="Summary">
               <div className="stat">
                 <b>
@@ -158,11 +182,12 @@ export default function ProfileScreen(props) {
                 </span>
               </div>
             </div>
+            )}
           </div>
           <div style={{ "display": "flex", "justifyContent": "space-between", "alignItems": "center", "gap": "12px", "flexWrap": "wrap", "marginBottom": "-6px" }}>
-            <span className="muted" style={{ "fontSize": "12px", "border": "1px dashed var(--line)", "padding": "6px 12px", "borderRadius": "999px" }}>
+            {!props.me ? (<span className="muted" style={{ "fontSize": "12px", "border": "1px dashed var(--line)", "padding": "6px 12px", "borderRadius": "999px" }}>
               Example data
-            </span>
+            </span>) : null}
             <div style={{ "display": "flex", "gap": "10px", "alignItems": "center", "flexWrap": "wrap" }}></div>
           </div>
           <div className="content">

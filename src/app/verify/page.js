@@ -1,7 +1,9 @@
 import Screen from "@/screens/Verify";
+import { hasSupabase } from '@/lib/config';
 
-export const metadata = { title: "Verify" };
+export const metadata = { title: "Verify a certificate" };
 
-export default function Page() {
-  return <Screen />;
+export default async function Page({ searchParams }) {
+  const sp = await searchParams;
+  return <Screen live={hasSupabase} code={sp.code || ''} />;
 }

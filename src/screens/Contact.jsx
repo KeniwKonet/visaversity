@@ -1,6 +1,8 @@
 "use client";
 
-import { Fragment, useState } from 'react';
+import { Fragment, useState, useActionState } from 'react';
+import FormNote from '@/components/FormNote';
+import { sendContact } from '@/app/actions/public';
 import Link from 'next/link';
 
 // Screen converted from the Contact design. State and derived values mirror the design's logic.
@@ -28,6 +30,7 @@ export default function ContactScreen(props) {
   const [state, setRaw] = useState(INITIAL_STATE);
   const setState = (patch) => setRaw((s) => ({ ...s, ...(typeof patch === 'function' ? patch(s) : patch) }));
   const v = new Logic(state, setState, props).renderVals();
+  const [cState, cAction, cBusy] = useActionState(sendContact, null);
   return (
     <>
       <div className="th" data-theme={v.theme} style={{ "width": "100%", "overflowX": "hidden", "background": "var(--bg)", "color": "var(--fg)", "minHeight": "100vh" }}>
@@ -163,24 +166,25 @@ export default function ContactScreen(props) {
         </section>
         <section className="wrap" style={{ "paddingTop": "56px" }}>
           <div className="two">
-            <form className="main panel" aria-label="Contact form" style={{ "padding": "30px", "display": "grid", "gridTemplateColumns": "repeat(auto-fit, minmax(220px, 1fr))", "gap": "16px" }}>
+            <form className="main panel" aria-label="Contact form" action={cAction} style={{ "padding": "30px", "display": "grid", "gridTemplateColumns": "repeat(auto-fit, minmax(220px, 1fr))", "gap": "16px" }}>
               <div>
                 <label className="lbl" htmlFor="c-n">
                   Full name
                 </label>
-                <input id="c-n" className="input" type="text" autoComplete="name" />
+                <input id="c-n" name="name" className="input" type="text" autoComplete="name" required />
+                <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ "position": "absolute", "left": "-9999px" }} />
               </div>
               <div>
                 <label className="lbl" htmlFor="c-e">
                   Email
                 </label>
-                <input id="c-e" className="input" type="email" autoComplete="email" />
+                <input id="c-e" name="email" className="input" type="email" autoComplete="email" required />
               </div>
               <div style={{ "gridColumn": "1 / -1" }}>
                 <label className="lbl" htmlFor="c-t">
                   Topic
                 </label>
-                <select id="c-t" className="input">
+                <select id="c-t" name="topic" className="input">
                   <option>
                     Choosing a course
                   </option>
@@ -202,10 +206,13 @@ export default function ContactScreen(props) {
                 <label className="lbl" htmlFor="c-m">
                   Message
                 </label>
-                <textarea id="c-m" className="input" rows="5" style={{ "padding": "12px 16px" }} />
+                <textarea id="c-m" name="message" className="input" rows="5" required style={{ "padding": "12px 16px" }} />
               </div>
-              <button type="button" className="btn btn-cyan" style={{ "justifySelf": "start" }}>
-                Send message
+              <div style={{ "gridColumn": "1 / -1" }}>
+                <FormNote state={cState} />
+              </div>
+              <button type="submit" className="btn btn-cyan" disabled={cBusy} style={{ "justifySelf": "start", "border": 0, "cursor": "pointer" }}>
+                {cBusy ? 'Sending…' : 'Send message'}
               </button>
             </form>
             <aside className="side" style={{ "display": "flex", "flexDirection": "column", "gap": "14px" }}>
@@ -273,13 +280,13 @@ export default function ContactScreen(props) {
                 <Link href="/courses" style={{ "color": "var(--fg)" }}>
                   All courses
                 </Link>
-                <Link href="/login" style={{ "color": "var(--fg)" }}>
+                <Link href="/login?tab=student" style={{ "color": "var(--fg)" }}>
                   Student registration
                 </Link>
-                <Link href="/login" style={{ "color": "var(--fg)" }}>
+                <Link href="/login?tab=instructor" style={{ "color": "var(--fg)" }}>
                   Become an instructor
                 </Link>
-                <Link href="/checkout" style={{ "color": "var(--fg)" }}>
+                <Link href="/blog" style={{ "color": "var(--fg)" }}>
                   How to buy a course
                 </Link>
                 <Link href="/verify" style={{ "color": "var(--fg)" }}>

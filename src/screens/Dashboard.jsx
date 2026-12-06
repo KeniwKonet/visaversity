@@ -362,13 +362,13 @@ export default function DashboardScreen(props) {
                 <Link href="/courses" style={{ "color": "var(--fg)" }}>
                   All courses
                 </Link>
-                <Link href="/login" style={{ "color": "var(--fg)" }}>
+                <Link href="/login?tab=student" style={{ "color": "var(--fg)" }}>
                   Student registration
                 </Link>
-                <Link href="/login" style={{ "color": "var(--fg)" }}>
+                <Link href="/login?tab=instructor" style={{ "color": "var(--fg)" }}>
                   Become an instructor
                 </Link>
-                <Link href="/checkout" style={{ "color": "var(--fg)" }}>
+                <Link href="/blog" style={{ "color": "var(--fg)" }}>
                   How to buy a course
                 </Link>
                 <Link href="/verify" style={{ "color": "var(--fg)" }}>

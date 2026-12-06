@@ -1,7 +1,10 @@
 "use client";
 
-import { Fragment, useState } from 'react';
+import { Fragment, useState, useActionState } from 'react';
+import FormNote from '@/components/FormNote';
+import { submitPayment } from '@/app/actions/orders';
 import Link from 'next/link';
+import { signOut } from '@/app/actions/auth';
 
 // Screen converted from the OrderSuccess design. State and derived values mirror the design's logic.
 const INITIAL_STATE = {"theme": "light"};
@@ -17,6 +20,7 @@ class Logic {
   renderVals() {
     const s = this.state;
     const v = (() => {
+    if (this.props.orders) return { orders: this.props.orders };
     return { orders: [{"id": "FAV-ORD-[0003]", "course": "How Proof of Fund Works – Masterclass", "date": "[DATE]", "amt": "₦5,000", "st": "Paid", "c": "#2CCBF5"}, {"id": "FAV-ORD-[0002]", "course": "Flymatas Japa Companion Masterclass", "date": "[DATE]", "amt": "$3.50", "st": "Paid", "c": "#2CCBF5"}, {"id": "FAV-ORD-[0001]", "course": "Visa Application and Documentation Masterclass", "date": "[DATE]", "amt": "$50.00", "st": "Paid", "c": "#2CCBF5"}] };
     })();
     const light = (s.theme || 'light') === 'light';
@@ -28,6 +32,8 @@ export default function OrderSuccessScreen(props) {
   const [state, setRaw] = useState(INITIAL_STATE);
   const setState = (patch) => setRaw((s) => ({ ...s, ...(typeof patch === 'function' ? patch(s) : patch) }));
   const v = new Logic(state, setState, props).renderVals();
+  const [payState, payAction, payBusy] = useActionState(submitPayment, null);
+  const O = props.order;
   return (
     <>
       <div className="th" data-theme={v.theme} style={{ "width": "100%", "overflowX": "hidden", "background": "var(--bg)", "color": "var(--fg)", "minHeight": "100vh" }}>
@@ -95,16 +101,23 @@ export default function OrderSuccessScreen(props) {
             <div className="who">
               <span style={{ "fontSize": "13px", "lineHeight": "1.25" }}>
                 <strong style={{ "display": "block" }}>
-                  [User name]
+                  {props.me?.name || 'Demo user'}
                 </strong>
                 <span className="muted">
                   Student
                 </span>
               </span>
               <span style={{ "width": "44px", "height": "44px", "borderRadius": "50%", "background": "#2CCBF5", "color": "#0C0D11", "display": "grid", "placeItems": "center", "font": "700 14px 'Outfit', sans-serif" }}>
-                AV
+                {props.me?.initials || 'AV'}
               </span>
             </div>
+            <form action={signOut} style={{ "display": "contents" }}>
+              <button type="submit" className="circ" aria-label="Log out" title="Log out">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h11"></path>
+                </svg>
+              </button>
+            </form>
           </header>
           <div className="headrow">
             <div style={{ "display": "flex", "gap": "16px", "alignItems": "center", "minWidth": "0" }}>
@@ -122,6 +135,22 @@ export default function OrderSuccessScreen(props) {
                 </h1>
               </div>
             </div>
+            {props.stats ? (
+            <div className="stats" aria-label="Summary">
+              {props.stats.map((st, i) => (
+                <div className="stat" key={i}>
+                  <b>
+                    {st.value}
+                  </b>
+                  <span>
+                    {st.top}
+                    <br />
+                    {st.bottom}
+                  </span>
+                </div>
+              ))}
+            </div>
+            ) : (
             <div className="stats" aria-label="Summary">
               <div className="stat">
                 <b>
@@ -157,15 +186,107 @@ export default function OrderSuccessScreen(props) {
                 </span>
               </div>
             </div>
+            )}
           </div>
           <div style={{ "display": "flex", "justifyContent": "space-between", "alignItems": "center", "gap": "12px", "flexWrap": "wrap", "marginBottom": "-6px" }}>
-            <span className="muted" style={{ "fontSize": "12px", "border": "1px dashed var(--line)", "padding": "6px 12px", "borderRadius": "999px" }}>
+            {!props.me ? (<span className="muted" style={{ "fontSize": "12px", "border": "1px dashed var(--line)", "padding": "6px 12px", "borderRadius": "999px" }}>
               Example data
-            </span>
+            </span>) : null}
             <div style={{ "display": "flex", "gap": "10px", "alignItems": "center", "flexWrap": "wrap" }}></div>
           </div>
           <div className="content">
+{O ? (
             <div style={{ "background": "#FDFDFA", "color": "#0C0D11", "borderRadius": "20px", "overflow": "hidden", "display": "flex", "flexWrap": "wrap" }}>
+              <div style={{ "flex": "999 1 460px", "padding": "30px", "display": "flex", "flexDirection": "column", "gap": "12px" }}>
+                <span className="mono" style={{ "color": O.statusColor, "display": "flex", "gap": "8px", "alignItems": "center" }}>
+                  {O.statusLabel}
+                </span>
+                <span className="h" style={{ "fontSize": "40px" }}>
+                  {O.status === 'paid' ? 'You’re cleared for take-off.' : O.status === 'awaiting_confirmation' ? 'We’re checking your payment.' : O.status === 'rejected' ? 'We couldn’t confirm this payment.' : `Pay ${O.total} to finish.`}
+                </span>
+                <span style={{ "color": "#6B6E78", "fontSize": "16px" }}>
+                  {O.status === 'paid' ? `${O.courses} is now in your courses.` : O.status === 'awaiting_confirmation' ? 'We usually confirm within a few working hours. You will get an email when your course unlocks.' : O.status === 'rejected' ? (O.adminNote || 'Reply to our email or contact us with your receipt and we will sort it out.') : `Transfer the total to the account below, using ${O.ref} as the reference. Then tell us you’ve paid.`}
+                </span>
+                {O.status === 'pending' && O.bank ? (
+                  <div style={{ "display": "grid", "gridTemplateColumns": "auto 1fr", "gap": "6px 16px", "fontSize": "15px", "background": "#F2F6FF", "borderRadius": "14px", "padding": "16px" }}>
+                    {O.currency === 'ngn' ? (
+                      <>
+                        <span style={{ "color": "#6B6E78" }}>Bank</span><strong>{O.bank.bank_name}</strong>
+                        <span style={{ "color": "#6B6E78" }}>Account name</span><strong>{O.bank.account_name}</strong>
+                        <span style={{ "color": "#6B6E78" }}>Account number</span><strong style={{ "font": "700 17px 'Martian Mono', monospace" }}>{O.bank.account_number}</strong>
+                        <span style={{ "color": "#6B6E78" }}>Reference</span><strong style={{ "font": "700 15px 'Martian Mono', monospace" }}>{O.ref}</strong>
+                      </>
+                    ) : (
+                      <span style={{ "gridColumn": "1 / -1" }}>{O.bank.usd_note}</span>
+                    )}
+                  </div>
+                ) : null}
+                {O.status === 'pending' || (O.status === 'awaiting_confirmation' && !O.hasProof) ? (
+                  <form action={payAction} style={{ "display": "flex", "flexDirection": "column", "gap": "12px", "marginTop": "4px" }}>
+                    <input type="hidden" name="orderId" value={O.id} />
+                    <div className="g2" style={{ "gap": "12px" }}>
+                      <div>
+                        <label className="lbl" htmlFor="pay-name" style={{ "color": "#0C0D11" }}>Name on the paying account</label>
+                        <input id="pay-name" name="payer" className="input" type="text" defaultValue={O.payer || ''} required style={{ "background": "#fff", "color": "#0C0D11" }} />
+                      </div>
+                      <div>
+                        <label className="lbl" htmlFor="pay-proof" style={{ "color": "#0C0D11" }}>Receipt (photo or PDF)</label>
+                        <input id="pay-proof" name="proof" className="input" type="file" accept="image/*,application/pdf" style={{ "background": "#fff", "color": "#0C0D11", "paddingTop": "10px" }} />
+                      </div>
+                    </div>
+                    <FormNote state={payState} />
+                    <div style={{ "display": "flex", "gap": "10px", "flexWrap": "wrap" }}>
+                      <button type="submit" className="btn btn-cyan" disabled={payBusy} style={{ "border": 0, "cursor": "pointer" }}>
+                        {payBusy ? 'Sending…' : 'I’ve paid'}
+                      </button>
+                    </div>
+                  </form>
+                ) : (
+                  <div style={{ "display": "flex", "gap": "10px", "flexWrap": "wrap", "marginTop": "6px" }}>
+                    {O.status === 'paid' ? (
+                      <Link className="btn btn-cyan" href={O.learnHref}>
+                        Start learning
+                      </Link>
+                    ) : (
+                      <Link className="btn btn-cyan" href="/contact">
+                        Contact us
+                      </Link>
+                    )}
+                    <Link className="btn" href="/courses" style={{ "border": "1.5px solid #0C0D11", "color": "#0C0D11" }}>
+                      Browse courses
+                    </Link>
+                  </div>
+                )}
+              </div>
+              <div style={{ "flex": "1 1 260px", "padding": "30px", "borderLeft": "2px dashed rgba(12,13,17,.25)", "display": "flex", "flexDirection": "column", "gap": "10px", "fontSize": "15px" }}>
+                <span className="mono" style={{ "color": "#6B6E78" }}>
+                  Order
+                </span>
+                <span style={{ "font": "700 18px 'Martian Mono', monospace" }}>
+                  {O.ref}
+                </span>
+                <span className="mono" style={{ "color": "#6B6E78" }}>
+                  Amount
+                </span>
+                <span className="h" style={{ "fontSize": "30px" }}>
+                  {O.total}
+                </span>
+                <span className="mono" style={{ "color": "#6B6E78" }}>
+                  Pay with
+                </span>
+                <span style={{ "fontWeight": "600" }}>
+                  Bank transfer
+                </span>
+              </div>
+            </div>
+            ) : props.orders ? (
+            <div className="panel" style={{ "padding": "28px", "display": "flex", "flexDirection": "column", "gap": "12px" }}>
+              <span className="h" style={{ "fontSize": "30px" }}>No orders yet</span>
+              <span className="muted">Pick a course and your orders will show here.</span>
+              <Link className="btn btn-cyan" href="/courses" style={{ "alignSelf": "flex-start" }}>Browse courses</Link>
+            </div>
+            ) : (
+                        <div style={{ "background": "#FDFDFA", "color": "#0C0D11", "borderRadius": "20px", "overflow": "hidden", "display": "flex", "flexWrap": "wrap" }}>
               <div style={{ "flex": "999 1 460px", "padding": "30px", "display": "flex", "flexDirection": "column", "gap": "12px" }}>
                 <span className="mono" style={{ "color": "#255BD9", "display": "flex", "gap": "8px", "alignItems": "center" }}>
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -209,6 +330,7 @@ export default function OrderSuccessScreen(props) {
                 </span>
               </div>
             </div>
+            )}
             <div className="panel" style={{ "padding": "22px" }}>
               <h2 className="h" style={{ "fontSize": "24px", "marginBottom": "8px" }}>
                 Purchase history
@@ -261,9 +383,15 @@ export default function OrderSuccessScreen(props) {
                             </span>
                           </td>
                           <td>
+                            {r.href ? (
+                              <Link href={r.href} style={{ "fontSize": "14px" }}>
+                                View
+                              </Link>
+                            ) : (
                             <a href="#" style={{ "fontSize": "14px" }}>
                               Receipt
                             </a>
+                            )}
                           </td>
                         </tr>
                       </Fragment>

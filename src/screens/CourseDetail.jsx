@@ -17,9 +17,29 @@ class Logic {
   renderVals() {
     const s = this.state;
     const v = (() => {
-    const M = [["M1", "Understanding visas: types, purposes and decisions", [["How embassies decide", "12m"], ["Visitor, student, work and residency visas", "18m"], ["Common reasons for refusal", "15m"], ["Quiz: visa basics", "5m"]]], ["M2", "Building your document file", [["The core document checklist", "20m"], ["Ties to home: proving you will return", "16m"], ["Travel history and itineraries", "14m"]]], ["M3", "Proof of funds and financial documents", [["What a strong bank statement looks like", "22m"], ["Sponsors and supporting letters", "15m"], ["Red flags to avoid", "12m"]]], ["M4", "Filling application forms without mistakes", [["Reading the form line by line", "20m"], ["Consistency across documents", "14m"], ["Practice: a full sample form", "30m"]]], ["M5", "Appointments, biometrics and interviews", [["Booking the earliest appointment", "10m"], ["What happens at the visa centre", "12m"], ["Mock interview questions", "18m"]]], ["M6", "After submission: tracking, refusals and reapplying", [["Tracking your application", "8m"], ["Reading a refusal letter", "14m"]]]]; const C = [{"id": "vis", "code": "VIS-101", "title": "Visa Application and Documentation Masterclass", "cat": "visa", "catL": "Visa", "level": "All levels", "dur": "6h", "price": "$50", "was": "$55", "off": "−9%", "learners": "—", "tint": "#E7F0FF", "icon": "M4 4h12l4 4v12H4zM8 10h8M8 14h8M8 18h5", "bar": "#2CCBF5", "hasWas": true, "cert": false}, {"id": "pof", "code": "POF-102", "title": "How Proof of Fund Works – Masterclass", "cat": "pof", "catL": "Proof of funds", "level": "Beginner", "dur": "30h", "price": "$5", "was": "$8", "off": "−37%", "tint": "#FFE9EE", "icon": "M3 7h18v10H3zM12 9.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5M6 10v4M18 10v4", "bar": "#FD6886", "hasWas": true, "cert": false}, {"id": "jpa1", "code": "JPA-201", "title": "Flymatas Japa Companion Masterclass: Your Complete Guide to Smart Relocation", "cat": "japa", "catL": "Japa collection", "level": "All levels", "dur": "4h 10m", "price": "$3.50", "was": "$6", "off": "−42%", "tint": "#ECEBFF", "icon": "M2 16l20-8-7 12-3-5-5 3zM12 15l3-6", "bar": "#255BD9", "hasWas": true, "cert": false}, {"id": "jpa2", "code": "JPA-202", "title": "Mastering the Means of Japa: Smooth Relocation for Medical and Health Workers", "cat": "japa", "catL": "Japa collection", "level": "All levels", "dur": "1h 10m", "price": "$4", "was": "$6", "off": "−33%", "tint": "#ECEBFF", "icon": "M2 16l20-8-7 12-3-5-5 3zM12 15l3-6", "bar": "#255BD9", "hasWas": true, "cert": false}, {"id": "cab", "code": "CAB-301", "title": "Air Hostess Training", "cat": "career", "catL": "Travel careers", "level": "Beginner", "dur": "[DURATION]", "price": "$28", "was": "$30", "off": "−7%", "tint": "#FFF2D9", "icon": "M4 8h16v11H4zM9 8V5h6v3M4 13h16", "bar": "#F5B82C", "hasWas": true, "cert": false}, {"id": "vff", "code": "VFF-302", "title": "Visa Application and Form Filling Training", "cat": "career", "catL": "Travel careers", "level": "Beginner", "dur": "10h", "price": "[PRICE]", "was": "", "off": "", "tint": "#FFF2D9", "icon": "M4 8h16v11H4zM9 8V5h6v3M4 13h16", "bar": "#F5B82C", "hasWas": false, "cert": false}, {"id": "tkt", "code": "TKT-303", "title": "Flight Ticket Reservation Training", "cat": "career", "catL": "Travel careers", "level": "Beginner", "dur": "[DURATION]", "price": "[PRICE]", "was": "", "off": "", "tint": "#FFF2D9", "icon": "M4 8h16v11H4zM9 8V5h6v3M4 13h16", "bar": "#F5B82C", "hasWas": false, "cert": false}, {"id": "dst", "code": "DST-304", "title": "Destination Specialist", "cat": "career", "catL": "Travel careers", "level": "Beginner", "dur": "[DURATION]", "price": "[PRICE]", "was": "", "off": "", "tint": "#FFF2D9", "icon": "M4 8h16v11H4zM9 8V5h6v3M4 13h16", "bar": "#F5B82C", "hasWas": false, "cert": false}, {"id": "top", "code": "TOP-305", "title": "Tour Operator Excellence", "cat": "career", "catL": "Travel careers", "level": "Beginner", "dur": "10h", "price": "[PRICE]", "was": "", "off": "", "tint": "#FFF2D9", "icon": "M4 8h16v11H4zM9 8V5h6v3M4 13h16", "bar": "#F5B82C", "hasWas": false, "cert": false}, {"id": "tam", "code": "TAM-306", "title": "Travel Agency Management", "cat": "career", "catL": "Travel careers", "level": "Beginner", "dur": "12 weeks", "price": "[PRICE]", "was": "", "off": "", "cert": true, "tint": "#FFF2D9", "icon": "M4 8h16v11H4zM9 8V5h6v3M4 13h16", "bar": "#F5B82C", "hasWas": false}];
-    const mods = M.map(([code, t, ls], i) => ({ code, t, n: ls.length, lessons: ls.map(([t, d]) => ({ t, d })), open: s.mod === i, exp: s.mod === i ? 'true' : 'false', sign: s.mod === i ? '−' : '+', toggle: () => this.setState({ mod: s.mod === i ? -1 : i }) }));
-    return { mods, related: C.filter(c => c.cat === 'pof' || c.id === 'vff').slice(0, 2), learn: [
+    const M = [["M1", "Understanding visas: types, purposes and decisions", [["How embassies decide", "12m"], ["Visitor, student, work and residency visas", "18m"], ["Common reasons for refusal", "15m"], ["Quiz: visa basics", "5m"]]], ["M2", "Building your document file", [["The core document checklist", "20m"], ["Ties to home: proving you will return", "16m"], ["Travel history and itineraries", "14m"]]], ["M3", "Proof of funds and financial documents", [["What a strong bank statement looks like", "22m"], ["Sponsors and supporting letters", "15m"], ["Red flags to avoid", "12m"]]], ["M4", "Filling application forms without mistakes", [["Reading the form line by line", "20m"], ["Consistency across documents", "14m"], ["Practice: a full sample form", "30m"]]], ["M5", "Appointments, biometrics and interviews", [["Booking the earliest appointment", "10m"], ["What happens at the visa centre", "12m"], ["Mock interview questions", "18m"]]], ["M6", "After submission: tracking, refusals and reapplying", [["Tracking your application", "8m"], ["Reading a refusal letter", "14m"]]]]; const C = this.props.related || [{"id": "vis", "code": "VIS-101", "title": "Visa Application and Documentation Masterclass", "cat": "visa", "catL": "Visa", "level": "All levels", "dur": "6h", "price": "$50", "was": "$55", "off": "−9%", "learners": "—", "tint": "#E7F0FF", "icon": "M4 4h12l4 4v12H4zM8 10h8M8 14h8M8 18h5", "bar": "#2CCBF5", "hasWas": true, "cert": false}, {"id": "pof", "code": "POF-102", "title": "How Proof of Fund Works – Masterclass", "cat": "pof", "catL": "Proof of funds", "level": "Beginner", "dur": "30h", "price": "$5", "was": "$8", "off": "−37%", "tint": "#FFE9EE", "icon": "M3 7h18v10H3zM12 9.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5M6 10v4M18 10v4", "bar": "#FD6886", "hasWas": true, "cert": false}, {"id": "jpa1", "code": "JPA-201", "title": "Flymatas Japa Companion Masterclass: Your Complete Guide to Smart Relocation", "cat": "japa", "catL": "Japa collection", "level": "All levels", "dur": "4h 10m", "price": "$3.50", "was": "$6", "off": "−42%", "tint": "#ECEBFF", "icon": "M2 16l20-8-7 12-3-5-5 3zM12 15l3-6", "bar": "#255BD9", "hasWas": true, "cert": false}, {"id": "jpa2", "code": "JPA-202", "title": "Mastering the Means of Japa: Smooth Relocation for Medical and Health Workers", "cat": "japa", "catL": "Japa collection", "level": "All levels", "dur": "1h 10m", "price": "$4", "was": "$6", "off": "−33%", "tint": "#ECEBFF", "icon": "M2 16l20-8-7 12-3-5-5 3zM12 15l3-6", "bar": "#255BD9", "hasWas": true, "cert": false}, {"id": "cab", "code": "CAB-301", "title": "Air Hostess Training", "cat": "career", "catL": "Travel careers", "level": "Beginner", "dur": "[DURATION]", "price": "$28", "was": "$30", "off": "−7%", "tint": "#FFF2D9", "icon": "M4 8h16v11H4zM9 8V5h6v3M4 13h16", "bar": "#F5B82C", "hasWas": true, "cert": false}, {"id": "vff", "code": "VFF-302", "title": "Visa Application and Form Filling Training", "cat": "career", "catL": "Travel careers", "level": "Beginner", "dur": "10h", "price": "[PRICE]", "was": "", "off": "", "tint": "#FFF2D9", "icon": "M4 8h16v11H4zM9 8V5h6v3M4 13h16", "bar": "#F5B82C", "hasWas": false, "cert": false}, {"id": "tkt", "code": "TKT-303", "title": "Flight Ticket Reservation Training", "cat": "career", "catL": "Travel careers", "level": "Beginner", "dur": "[DURATION]", "price": "[PRICE]", "was": "", "off": "", "tint": "#FFF2D9", "icon": "M4 8h16v11H4zM9 8V5h6v3M4 13h16", "bar": "#F5B82C", "hasWas": false, "cert": false}, {"id": "dst", "code": "DST-304", "title": "Destination Specialist", "cat": "career", "catL": "Travel careers", "level": "Beginner", "dur": "[DURATION]", "price": "[PRICE]", "was": "", "off": "", "tint": "#FFF2D9", "icon": "M4 8h16v11H4zM9 8V5h6v3M4 13h16", "bar": "#F5B82C", "hasWas": false, "cert": false}, {"id": "top", "code": "TOP-305", "title": "Tour Operator Excellence", "cat": "career", "catL": "Travel careers", "level": "Beginner", "dur": "10h", "price": "[PRICE]", "was": "", "off": "", "tint": "#FFF2D9", "icon": "M4 8h16v11H4zM9 8V5h6v3M4 13h16", "bar": "#F5B82C", "hasWas": false, "cert": false}, {"id": "tam", "code": "TAM-306", "title": "Travel Agency Management", "cat": "career", "catL": "Travel careers", "level": "Beginner", "dur": "12 weeks", "price": "[PRICE]", "was": "", "off": "", "cert": true, "tint": "#FFF2D9", "icon": "M4 8h16v11H4zM9 8V5h6v3M4 13h16", "bar": "#F5B82C", "hasWas": false}];
+    const D = this.props.detail;
+    const src = D ? D.modules.map((m) => [m.code, m.title, m.lessons.map((l) => [l.title, l.duration_label || '', l.is_preview])]) : M;
+    const mods = src.map(([code, t, ls], i) => ({ code, t, n: ls.length, lessons: ls.map(([t, d, pv]) => ({ t, d: pv ? `Preview · ${d}` : d })), open: s.mod === i, exp: s.mod === i ? 'true' : 'false', sign: s.mod === i ? '−' : '+', toggle: () => this.setState({ mod: s.mod === i ? -1 : i }) }));
+    const c0 = D ? D.course : { ...C[0], slug: 'visa-application-documentation-masterclass', description: 'Learn how to build a complete, consistent visa file: the right documents, clean forms, solid proof of funds and a calm interview. Taught by the team that handles real Flymatas visa files every day.', onSale: true };
+    const words = c0.title.split(' ');
+    const lessonCount = D ? D.lessonCount : src.reduce((n, m) => n + m[2].length, 0);
+    const course = {
+      ...c0,
+      meta: [c0.catL, c0.level, c0.dur].filter(Boolean).join(' · '),
+      titleMain: words.slice(0, -1).join(' ') + ' ',
+      titleAcc: words[words.length - 1],
+      contentMeta: `${src.length} modules · ${lessonCount} lessons${c0.dur ? ' · ' + c0.dur : ''}`,
+      tutorName: D?.tutor?.full_name || 'Flymatas Varsity faculty',
+      tutorLine: D?.tutor?.headline || 'Consultants from Flymatas Travels & Tours who process visa files daily.',
+      tutorImg: D?.tutor?.avatar_url || '/assets/varsity-logo-color.png',
+      enrolled: Boolean(D?.enrolled),
+      buyHref: `/checkout?c=${encodeURIComponent(c0.slug || '')}`,
+      learnHref: `/learn?c=${encodeURIComponent(c0.slug || '')}`,
+      certLine: c0.cert === false ? ' Lifetime access' : ' Certificate when you finish',
+      durLine: c0.dur && c0.dur !== 'Self-paced' ? ` ${c0.dur} of video and practice` : ' Self-paced video lessons',
+    };
+    return { mods, course, related: (this.props.related ? C.filter(c => c.slug !== c0.slug && c.cat === c0.cat).concat(C.filter(c => c.cat !== c0.cat)) : C.filter(c => c.cat === 'pof' || c.id === 'vff')).slice(0, 2), learn: c0.outcomes?.length ? c0.outcomes : [
       'Choose the right visa type for your purpose', 'Build a complete, consistent document file', 'Prepare proof of funds that makes sense',
       'Fill application forms without costly mistakes', 'Get ready for biometrics and interviews', 'Respond well to a refusal and reapply' ] };
     })();
@@ -162,25 +182,25 @@ export default function CourseDetailScreen(props) {
                 /
               </span>
               <span style={{ "color": "var(--ink)" }}>
-                Visa
+                {v.course.catL}
               </span>
             </nav>
             <div style={{ "display": "flex", "flexWrap": "wrap", "gap": "14px", "alignItems": "center", "marginBottom": "16px" }}>
               <span style={{ "font": "700 22px 'Martian Mono', monospace", "background": "#F2F8FF", "color": "#0B1A4D", "padding": "8px 14px", "borderRadius": "10px", "borderLeft": "8px solid #2CCBF5" }}>
-                VIS-101
+                {v.course.code}
               </span>
               <span className="mono muted">
-                Visa · All levels · 6 hours
+                {v.course.meta}
               </span>
             </div>
             <h1 className="h hero-h" style={{ "fontSize": "72px", "maxWidth": "900px" }}>
-              {"Visa Application and Documentation "}
+              {v.course.titleMain}
               <em className="acc">
-                Masterclass
+                {v.course.titleAcc}
               </em>
             </h1>
             <p className="muted" style={{ "margin": "18px 0 0", "fontSize": "18px", "lineHeight": "1.6", "maxWidth": "720px" }}>
-              Learn how to build a complete, consistent visa file: the right documents, clean forms, solid proof of funds and a calm interview. Taught by the team that handles real Flymatas visa files every day.
+              {v.course.subtitle || v.course.description}
             </p>
           </div>
         </section>
@@ -212,7 +232,7 @@ export default function CourseDetailScreen(props) {
                     Course content
                   </h2>
                   <span className="mono muted">
-                    6 modules · 21 lessons · 6h
+                    {v.course.contentMeta}
                   </span>
                 </div>
                 <div style={{ "display": "flex", "flexDirection": "column", "gap": "10px" }}>
@@ -261,16 +281,16 @@ export default function CourseDetailScreen(props) {
                 </div>
               </div>
               <div className="panel" style={{ "padding": "28px", "display": "flex", "gap": "18px", "alignItems": "center", "flexWrap": "wrap" }}>
-                <img src="/assets/varsity-logo-color.png" alt="" style={{ "height": "56px", "width": "auto", "background": "#FDFDFA", "borderRadius": "12px", "padding": "8px" }} />
+                <img src={v.course.tutorImg} alt="" style={{ "height": "56px", "width": "auto", "background": "#FDFDFA", "borderRadius": "12px", "padding": "8px" }} />
                 <div style={{ "flex": "1 1 280px" }}>
                   <span className="mono muted">
                     Instructor
                   </span>
                   <div className="h" style={{ "fontSize": "24px" }}>
-                    Flymatas Varsity faculty
+                    {v.course.tutorName}
                   </div>
                   <div className="muted" style={{ "fontSize": "15px" }}>
-                    {"Consultants from Flymatas Travels & Tours who process visa files daily."}
+                    {v.course.tutorLine}
                   </div>
                 </div>
               </div>
@@ -282,30 +302,41 @@ export default function CourseDetailScreen(props) {
                 </span>
                 <div style={{ "display": "flex", "alignItems": "baseline", "gap": "12px" }}>
                   <span className="h" style={{ "fontSize": "56px" }}>
-                    $50
+                    {v.course.price}
                   </span>
+                  {v.course.hasWas ? (
+                  <>
                   <s className="muted" style={{ "fontSize": "20px" }}>
-                    $55
+                    {v.course.was}
                   </s>
                   <span className="mono" style={{ "background": "#FD6886", "color": "#060B1F", "padding": "4px 8px", "borderRadius": "6px" }}>
-                    −9%
+                    {v.course.off}
                   </span>
+                  </>
+                  ) : null}
                 </div>
                 <span className="muted" style={{ "fontSize": "14px" }}>
-                  Pay in naira or dollars at checkout.
+                  {v.course.enrolled ? 'You own this course.' : v.course.onSale ? `Pay in naira${v.course.priceNgn ? ` (${v.course.priceNgn})` : ''} or dollars by bank transfer.` : 'Enrolment opens soon. Ask us to be told first.'}
                 </span>
-                <Link className="btn btn-cyan" href="/checkout">
-                  Buy now
-                </Link>
-                <Link className="btn btn-ghost" href="/checkout">
-                  Add to cart
-                </Link>
+                {v.course.enrolled ? (
+                  <Link className="btn btn-cyan" href={v.course.learnHref}>
+                    Continue learning
+                  </Link>
+                ) : v.course.onSale ? (
+                  <Link className="btn btn-cyan" href={v.course.buyHref}>
+                    Enrol now
+                  </Link>
+                ) : (
+                  <Link className="btn btn-cyan" href="/contact">
+                    Ask about this course
+                  </Link>
+                )}
                 <ul style={{ "listStyle": "none", "margin": "6px 0 0", "padding": "16px 0 0", "borderTop": "1px solid var(--line)", "display": "flex", "flexDirection": "column", "gap": "12px", "fontSize": "15px" }}>
                   <li style={{ "display": "flex", "gap": "10px" }}>
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2CCBF5" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                       <path d="M12 7v5l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z"></path>
                     </svg>
-                    {" 6 hours of video and practice"}
+                    {v.course.durLine}
                   </li>
                   <li style={{ "display": "flex", "gap": "10px" }}>
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2CCBF5" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -323,7 +354,7 @@ export default function CourseDetailScreen(props) {
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2CCBF5" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                       <path d="M12 15a6 6 0 1 0 0-12 6 6 0 0 0 0 12zM8.5 14L7 22l5-3 5 3-1.5-8"></path>
                     </svg>
-                    {" Certificate when you finish"}
+                    {v.course.certLine}
                   </li>
                 </ul>
               </div>
@@ -338,7 +369,7 @@ export default function CourseDetailScreen(props) {
             {(v.related || []).map((c, __i6) => (
               <Fragment key={__i6}>
                 {" "}
-                <Link href="/courses/detail" className="ccard" aria-label={`${c.title}, ${c.dur}, ${c.price}`}>
+                <Link href={c.href || "/courses/detail"} className="ccard" aria-label={`${c.title}, ${c.dur}, ${c.price}`}>
                   <div className="ccard-top" style={{ "background": c.tint }}>
                     <div className="ccard-row">
                       <span className="ccard-code">
@@ -400,13 +431,13 @@ export default function CourseDetailScreen(props) {
                 <Link href="/courses" style={{ "color": "var(--fg)" }}>
                   All courses
                 </Link>
-                <Link href="/login" style={{ "color": "var(--fg)" }}>
+                <Link href="/login?tab=student" style={{ "color": "var(--fg)" }}>
                   Student registration
                 </Link>
-                <Link href="/login" style={{ "color": "var(--fg)" }}>
+                <Link href="/login?tab=instructor" style={{ "color": "var(--fg)" }}>
                   Become an instructor
                 </Link>
-                <Link href="/checkout" style={{ "color": "var(--fg)" }}>
+                <Link href="/blog" style={{ "color": "var(--fg)" }}>
                   How to buy a course
                 </Link>
                 <Link href="/verify" style={{ "color": "var(--fg)" }}>

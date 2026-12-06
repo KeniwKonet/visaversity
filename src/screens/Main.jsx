@@ -1,6 +1,8 @@
 "use client";
 
-import { Fragment, useState } from 'react';
+import { Fragment, useState, useActionState } from 'react';
+import FormNote from '@/components/FormNote';
+import { subscribe } from '@/app/actions/public';
 import Link from 'next/link';
 
 // Screen converted from the Main design. State and derived values mirror the design's logic.
@@ -17,11 +19,12 @@ class Logic {
   renderVals() {
     const s = this.state;
     const v = (() => {
-    const C = [{"id": "vis", "code": "VIS-101", "title": "Visa Application and Documentation Masterclass", "cat": "visa", "catL": "Visa", "level": "All levels", "dur": "6h", "price": "$50", "was": "$55", "off": "−9%", "learners": "—", "tint": "#E7F0FF", "icon": "M4 4h12l4 4v12H4zM8 10h8M8 14h8M8 18h5", "bar": "#2CCBF5", "hasWas": true, "cert": false}, {"id": "pof", "code": "POF-102", "title": "How Proof of Fund Works – Masterclass", "cat": "pof", "catL": "Proof of funds", "level": "Beginner", "dur": "30h", "price": "$5", "was": "$8", "off": "−37%", "tint": "#FFE9EE", "icon": "M3 7h18v10H3zM12 9.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5M6 10v4M18 10v4", "bar": "#FD6886", "hasWas": true, "cert": false}, {"id": "jpa1", "code": "JPA-201", "title": "Flymatas Japa Companion Masterclass: Your Complete Guide to Smart Relocation", "cat": "japa", "catL": "Japa collection", "level": "All levels", "dur": "4h 10m", "price": "$3.50", "was": "$6", "off": "−42%", "tint": "#ECEBFF", "icon": "M2 16l20-8-7 12-3-5-5 3zM12 15l3-6", "bar": "#255BD9", "hasWas": true, "cert": false}, {"id": "jpa2", "code": "JPA-202", "title": "Mastering the Means of Japa: Smooth Relocation for Medical and Health Workers", "cat": "japa", "catL": "Japa collection", "level": "All levels", "dur": "1h 10m", "price": "$4", "was": "$6", "off": "−33%", "tint": "#ECEBFF", "icon": "M2 16l20-8-7 12-3-5-5 3zM12 15l3-6", "bar": "#255BD9", "hasWas": true, "cert": false}, {"id": "cab", "code": "CAB-301", "title": "Air Hostess Training", "cat": "career", "catL": "Travel careers", "level": "Beginner", "dur": "[DURATION]", "price": "$28", "was": "$30", "off": "−7%", "tint": "#FFF2D9", "icon": "M4 8h16v11H4zM9 8V5h6v3M4 13h16", "bar": "#F5B82C", "hasWas": true, "cert": false}, {"id": "vff", "code": "VFF-302", "title": "Visa Application and Form Filling Training", "cat": "career", "catL": "Travel careers", "level": "Beginner", "dur": "10h", "price": "[PRICE]", "was": "", "off": "", "tint": "#FFF2D9", "icon": "M4 8h16v11H4zM9 8V5h6v3M4 13h16", "bar": "#F5B82C", "hasWas": false, "cert": false}, {"id": "tkt", "code": "TKT-303", "title": "Flight Ticket Reservation Training", "cat": "career", "catL": "Travel careers", "level": "Beginner", "dur": "[DURATION]", "price": "[PRICE]", "was": "", "off": "", "tint": "#FFF2D9", "icon": "M4 8h16v11H4zM9 8V5h6v3M4 13h16", "bar": "#F5B82C", "hasWas": false, "cert": false}, {"id": "dst", "code": "DST-304", "title": "Destination Specialist", "cat": "career", "catL": "Travel careers", "level": "Beginner", "dur": "[DURATION]", "price": "[PRICE]", "was": "", "off": "", "tint": "#FFF2D9", "icon": "M4 8h16v11H4zM9 8V5h6v3M4 13h16", "bar": "#F5B82C", "hasWas": false, "cert": false}, {"id": "top", "code": "TOP-305", "title": "Tour Operator Excellence", "cat": "career", "catL": "Travel careers", "level": "Beginner", "dur": "10h", "price": "[PRICE]", "was": "", "off": "", "tint": "#FFF2D9", "icon": "M4 8h16v11H4zM9 8V5h6v3M4 13h16", "bar": "#F5B82C", "hasWas": false, "cert": false}, {"id": "tam", "code": "TAM-306", "title": "Travel Agency Management", "cat": "career", "catL": "Travel careers", "level": "Beginner", "dur": "12 weeks", "price": "[PRICE]", "was": "", "off": "", "cert": true, "tint": "#FFF2D9", "icon": "M4 8h16v11H4zM9 8V5h6v3M4 13h16", "bar": "#F5B82C", "hasWas": false}];
+    const C = this.props.courses || [{"id": "vis", "code": "VIS-101", "title": "Visa Application and Documentation Masterclass", "cat": "visa", "catL": "Visa", "level": "All levels", "dur": "6h", "price": "$50", "was": "$55", "off": "−9%", "learners": "—", "tint": "#E7F0FF", "icon": "M4 4h12l4 4v12H4zM8 10h8M8 14h8M8 18h5", "bar": "#2CCBF5", "hasWas": true, "cert": false}, {"id": "pof", "code": "POF-102", "title": "How Proof of Fund Works – Masterclass", "cat": "pof", "catL": "Proof of funds", "level": "Beginner", "dur": "30h", "price": "$5", "was": "$8", "off": "−37%", "tint": "#FFE9EE", "icon": "M3 7h18v10H3zM12 9.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5M6 10v4M18 10v4", "bar": "#FD6886", "hasWas": true, "cert": false}, {"id": "jpa1", "code": "JPA-201", "title": "Flymatas Japa Companion Masterclass: Your Complete Guide to Smart Relocation", "cat": "japa", "catL": "Japa collection", "level": "All levels", "dur": "4h 10m", "price": "$3.50", "was": "$6", "off": "−42%", "tint": "#ECEBFF", "icon": "M2 16l20-8-7 12-3-5-5 3zM12 15l3-6", "bar": "#255BD9", "hasWas": true, "cert": false}, {"id": "jpa2", "code": "JPA-202", "title": "Mastering the Means of Japa: Smooth Relocation for Medical and Health Workers", "cat": "japa", "catL": "Japa collection", "level": "All levels", "dur": "1h 10m", "price": "$4", "was": "$6", "off": "−33%", "tint": "#ECEBFF", "icon": "M2 16l20-8-7 12-3-5-5 3zM12 15l3-6", "bar": "#255BD9", "hasWas": true, "cert": false}, {"id": "cab", "code": "CAB-301", "title": "Air Hostess Training", "cat": "career", "catL": "Travel careers", "level": "Beginner", "dur": "[DURATION]", "price": "$28", "was": "$30", "off": "−7%", "tint": "#FFF2D9", "icon": "M4 8h16v11H4zM9 8V5h6v3M4 13h16", "bar": "#F5B82C", "hasWas": true, "cert": false}, {"id": "vff", "code": "VFF-302", "title": "Visa Application and Form Filling Training", "cat": "career", "catL": "Travel careers", "level": "Beginner", "dur": "10h", "price": "[PRICE]", "was": "", "off": "", "tint": "#FFF2D9", "icon": "M4 8h16v11H4zM9 8V5h6v3M4 13h16", "bar": "#F5B82C", "hasWas": false, "cert": false}, {"id": "tkt", "code": "TKT-303", "title": "Flight Ticket Reservation Training", "cat": "career", "catL": "Travel careers", "level": "Beginner", "dur": "[DURATION]", "price": "[PRICE]", "was": "", "off": "", "tint": "#FFF2D9", "icon": "M4 8h16v11H4zM9 8V5h6v3M4 13h16", "bar": "#F5B82C", "hasWas": false, "cert": false}, {"id": "dst", "code": "DST-304", "title": "Destination Specialist", "cat": "career", "catL": "Travel careers", "level": "Beginner", "dur": "[DURATION]", "price": "[PRICE]", "was": "", "off": "", "tint": "#FFF2D9", "icon": "M4 8h16v11H4zM9 8V5h6v3M4 13h16", "bar": "#F5B82C", "hasWas": false, "cert": false}, {"id": "top", "code": "TOP-305", "title": "Tour Operator Excellence", "cat": "career", "catL": "Travel careers", "level": "Beginner", "dur": "10h", "price": "[PRICE]", "was": "", "off": "", "tint": "#FFF2D9", "icon": "M4 8h16v11H4zM9 8V5h6v3M4 13h16", "bar": "#F5B82C", "hasWas": false, "cert": false}, {"id": "tam", "code": "TAM-306", "title": "Travel Agency Management", "cat": "career", "catL": "Travel careers", "level": "Beginner", "dur": "12 weeks", "price": "[PRICE]", "was": "", "off": "", "cert": true, "tint": "#FFF2D9", "icon": "M4 8h16v11H4zM9 8V5h6v3M4 13h16", "bar": "#F5B82C", "hasWas": false}];
     const T = [['all', 'All'], ['visa', 'Visa'], ['pof', 'Proof of funds'], ['japa', 'Japa'], ['career', 'Travel careers']];
     const tabs = T.map(([k, label]) => ({ label, on: s.cat === k ? 'true' : 'false', fg: s.cat === k ? 'var(--fg)' : 'var(--mut)', line: s.cat === k ? '#255BD9' : 'transparent', pick: () => this.setState({ cat: k }) }));
     const list = C.filter(c => s.cat === 'all' || c.cat === s.cat).slice(0, 8);
-    return { tabs, list };
+    const tickets = C;
+    return { tickets, tabs, list };
     })();
     const light = (s.theme || 'light') === 'light';
     return Object.assign(v, { theme: light ? 'light' : 'dark', isLight: light, isDark: !light, themeLabel: light ? 'Switch to dark mode' : 'Switch to light mode', toggleTheme: () => this.setState({ theme: light ? 'dark' : 'light' }) });
@@ -32,6 +35,7 @@ export default function MainScreen(props) {
   const [state, setRaw] = useState(INITIAL_STATE);
   const setState = (patch) => setRaw((s) => ({ ...s, ...(typeof patch === 'function' ? patch(s) : patch) }));
   const v = new Logic(state, setState, props).renderVals();
+  const [nlState, nlAction, nlBusy] = useActionState(subscribe, null);
   return (
     <>
       <div className="th" data-theme={v.theme} style={{ "width": "100%", "overflowX": "hidden", "background": "var(--bg)", "color": "var(--fg)", "minHeight": "100vh" }}>
@@ -192,11 +196,12 @@ export default function MainScreen(props) {
                 <p className="vp">
                   {"The travel and tour training school of Flymatas Travels & Tours. Visas, proof of funds, relocation and travel careers. Fully online, so you can learn from anywhere, on any device."}
                 </p>
-                <form className="mail glass" aria-label="Get started" onSubmit={(e) => e.preventDefault()}>
+                <form className="mail glass" aria-label="Get started" action="/login" method="get">
+                  <input type="hidden" name="tab" value="student" />
                   <label htmlFor="hero-mail" style={{ "position": "absolute", "width": "1px", "height": "1px", "overflow": "hidden", "clip": "rect(0 0 0 0)" }}>
                     Email address
                   </label>
-                  <input id="hero-mail" type="email" placeholder="Enter your email" />
+                  <input id="hero-mail" name="email" type="email" placeholder="Enter your email" />
                   <button type="submit">
                     Start learning
                   </button>
@@ -204,606 +209,38 @@ export default function MainScreen(props) {
               </div>
               <div className="tk-rail" role="region" aria-label="All 10 courses, scrolling. Hover to pause.">
                 <div className="tk-track">
-                  <Link className="tk" href="/courses/detail" aria-label="Visa Application and Documentation Masterclass, 6h, $50">
-                    <div className="tk-a">
-                      <div className="tk-row">
-                        <span className="tk-code">
-                          VIS-101
-                        </span>
-                        <span className="tk-cat" style={{ "background": "#86D5FF" }}>
-                          Visa
-                        </span>
-                      </div>
-                      <span className="tk-t">
-                        Visa Application and Documentation Masterclass
-                      </span>
-                    </div>
-                    <div className="tk-b">
-                      <span>
-                        <i>
-                          Duration
-                        </i>
-                        6h
-                      </span>
-                      <span>
-                        <i>
-                          Fare
-                        </i>
-                        $50
-                      </span>
-                      <span className="tk-bar" aria-hidden="true"></span>
-                    </div>
-                  </Link>
-                  <Link className="tk" href="/courses/detail" aria-label="How Proof of Fund Works – Masterclass, 30h, $5">
-                    <div className="tk-a">
-                      <div className="tk-row">
-                        <span className="tk-code">
-                          POF-102
-                        </span>
-                        <span className="tk-cat" style={{ "background": "#FFB3C2" }}>
-                          Proof of funds
+                  {[...(v.tickets || []), ...(v.tickets || [])].map((c, i) => (
+                    <Link key={i} className="tk" href={c.href || "/courses/detail"} aria-label={i < (v.tickets || []).length ? `${c.title}, ${c.dur}, ${c.price}` : undefined} aria-hidden={i >= (v.tickets || []).length ? 'true' : undefined} tabIndex={i >= (v.tickets || []).length ? -1 : undefined}>
+                      <div className="tk-a">
+                        <div className="tk-row">
+                          <span className="tk-code">
+                            {c.code}
+                          </span>
+                          <span className="tk-cat" style={{ "background": c.heroCat || ({ visa: '#86D5FF', pof: '#FFB3C2', japa: '#A9C1F5', career: '#F8D27A' })[c.cat] }}>
+                            {c.catL}
+                          </span>
+                        </div>
+                        <span className="tk-t">
+                          {c.title}
                         </span>
                       </div>
-                      <span className="tk-t">
-                        How Proof of Fund Works – Masterclass
-                      </span>
-                    </div>
-                    <div className="tk-b">
-                      <span>
-                        <i>
-                          Duration
-                        </i>
-                        30h
-                      </span>
-                      <span>
-                        <i>
-                          Fare
-                        </i>
-                        $5
-                      </span>
-                      <span className="tk-bar" aria-hidden="true"></span>
-                    </div>
-                  </Link>
-                  <Link className="tk" href="/courses/detail" aria-label="Flymatas Japa Companion Masterclass: Your Complete Guide to Smart Relocation, 4h 10m, $3.50">
-                    <div className="tk-a">
-                      <div className="tk-row">
-                        <span className="tk-code">
-                          JPA-201
+                      <div className="tk-b">
+                        <span>
+                          <i>
+                            Duration
+                          </i>
+                          {c.dur}
                         </span>
-                        <span className="tk-cat" style={{ "background": "#A9C1F5" }}>
-                          Japa collection
+                        <span>
+                          <i>
+                            Fare
+                          </i>
+                          {c.price}
                         </span>
+                        <span className="tk-bar" aria-hidden="true"></span>
                       </div>
-                      <span className="tk-t">
-                        Flymatas Japa Companion Masterclass: Your Complete Guide to Smart Relocation
-                      </span>
-                    </div>
-                    <div className="tk-b">
-                      <span>
-                        <i>
-                          Duration
-                        </i>
-                        4h 10m
-                      </span>
-                      <span>
-                        <i>
-                          Fare
-                        </i>
-                        $3.50
-                      </span>
-                      <span className="tk-bar" aria-hidden="true"></span>
-                    </div>
-                  </Link>
-                  <Link className="tk" href="/courses/detail" aria-label="Mastering the Means of Japa: Smooth Relocation for Medical and Health Workers, 1h 10m, $4">
-                    <div className="tk-a">
-                      <div className="tk-row">
-                        <span className="tk-code">
-                          JPA-202
-                        </span>
-                        <span className="tk-cat" style={{ "background": "#A9C1F5" }}>
-                          Japa collection
-                        </span>
-                      </div>
-                      <span className="tk-t">
-                        Mastering the Means of Japa: Smooth Relocation for Medical and Health Workers
-                      </span>
-                    </div>
-                    <div className="tk-b">
-                      <span>
-                        <i>
-                          Duration
-                        </i>
-                        1h 10m
-                      </span>
-                      <span>
-                        <i>
-                          Fare
-                        </i>
-                        $4
-                      </span>
-                      <span className="tk-bar" aria-hidden="true"></span>
-                    </div>
-                  </Link>
-                  <Link className="tk" href="/courses/detail" aria-label="Air Hostess Training, [DURATION], $28">
-                    <div className="tk-a">
-                      <div className="tk-row">
-                        <span className="tk-code">
-                          CAB-301
-                        </span>
-                        <span className="tk-cat" style={{ "background": "#F8D27A" }}>
-                          Travel careers
-                        </span>
-                      </div>
-                      <span className="tk-t">
-                        Air Hostess Training
-                      </span>
-                    </div>
-                    <div className="tk-b">
-                      <span>
-                        <i>
-                          Duration
-                        </i>
-                        [DURATION]
-                      </span>
-                      <span>
-                        <i>
-                          Fare
-                        </i>
-                        $28
-                      </span>
-                      <span className="tk-bar" aria-hidden="true"></span>
-                    </div>
-                  </Link>
-                  <Link className="tk" href="/courses/detail" aria-label="Visa Application and Form Filling Training, 10h, [PRICE]">
-                    <div className="tk-a">
-                      <div className="tk-row">
-                        <span className="tk-code">
-                          VFF-302
-                        </span>
-                        <span className="tk-cat" style={{ "background": "#F8D27A" }}>
-                          Travel careers
-                        </span>
-                      </div>
-                      <span className="tk-t">
-                        Visa Application and Form Filling Training
-                      </span>
-                    </div>
-                    <div className="tk-b">
-                      <span>
-                        <i>
-                          Duration
-                        </i>
-                        10h
-                      </span>
-                      <span>
-                        <i>
-                          Fare
-                        </i>
-                        [PRICE]
-                      </span>
-                      <span className="tk-bar" aria-hidden="true"></span>
-                    </div>
-                  </Link>
-                  <Link className="tk" href="/courses/detail" aria-label="Flight Ticket Reservation Training, [DURATION], [PRICE]">
-                    <div className="tk-a">
-                      <div className="tk-row">
-                        <span className="tk-code">
-                          TKT-303
-                        </span>
-                        <span className="tk-cat" style={{ "background": "#F8D27A" }}>
-                          Travel careers
-                        </span>
-                      </div>
-                      <span className="tk-t">
-                        Flight Ticket Reservation Training
-                      </span>
-                    </div>
-                    <div className="tk-b">
-                      <span>
-                        <i>
-                          Duration
-                        </i>
-                        [DURATION]
-                      </span>
-                      <span>
-                        <i>
-                          Fare
-                        </i>
-                        [PRICE]
-                      </span>
-                      <span className="tk-bar" aria-hidden="true"></span>
-                    </div>
-                  </Link>
-                  <Link className="tk" href="/courses/detail" aria-label="Destination Specialist, [DURATION], [PRICE]">
-                    <div className="tk-a">
-                      <div className="tk-row">
-                        <span className="tk-code">
-                          DST-304
-                        </span>
-                        <span className="tk-cat" style={{ "background": "#F8D27A" }}>
-                          Travel careers
-                        </span>
-                      </div>
-                      <span className="tk-t">
-                        Destination Specialist
-                      </span>
-                    </div>
-                    <div className="tk-b">
-                      <span>
-                        <i>
-                          Duration
-                        </i>
-                        [DURATION]
-                      </span>
-                      <span>
-                        <i>
-                          Fare
-                        </i>
-                        [PRICE]
-                      </span>
-                      <span className="tk-bar" aria-hidden="true"></span>
-                    </div>
-                  </Link>
-                  <Link className="tk" href="/courses/detail" aria-label="Tour Operator Excellence, 10h, [PRICE]">
-                    <div className="tk-a">
-                      <div className="tk-row">
-                        <span className="tk-code">
-                          TOP-305
-                        </span>
-                        <span className="tk-cat" style={{ "background": "#F8D27A" }}>
-                          Travel careers
-                        </span>
-                      </div>
-                      <span className="tk-t">
-                        Tour Operator Excellence
-                      </span>
-                    </div>
-                    <div className="tk-b">
-                      <span>
-                        <i>
-                          Duration
-                        </i>
-                        10h
-                      </span>
-                      <span>
-                        <i>
-                          Fare
-                        </i>
-                        [PRICE]
-                      </span>
-                      <span className="tk-bar" aria-hidden="true"></span>
-                    </div>
-                  </Link>
-                  <Link className="tk" href="/courses/detail" aria-label="Travel Agency Management, 12 weeks, [PRICE]">
-                    <div className="tk-a">
-                      <div className="tk-row">
-                        <span className="tk-code">
-                          TAM-306
-                        </span>
-                        <span className="tk-cat" style={{ "background": "#F8D27A" }}>
-                          Travel careers
-                        </span>
-                      </div>
-                      <span className="tk-t">
-                        Travel Agency Management
-                      </span>
-                    </div>
-                    <div className="tk-b">
-                      <span>
-                        <i>
-                          Duration
-                        </i>
-                        12 weeks
-                      </span>
-                      <span>
-                        <i>
-                          Fare
-                        </i>
-                        [PRICE]
-                      </span>
-                      <span className="tk-bar" aria-hidden="true"></span>
-                    </div>
-                  </Link>
-                  <Link className="tk" href="/courses/detail" aria-hidden="true" tabIndex="-1">
-                    <div className="tk-a">
-                      <div className="tk-row">
-                        <span className="tk-code">
-                          VIS-101
-                        </span>
-                        <span className="tk-cat" style={{ "background": "#86D5FF" }}>
-                          Visa
-                        </span>
-                      </div>
-                      <span className="tk-t">
-                        Visa Application and Documentation Masterclass
-                      </span>
-                    </div>
-                    <div className="tk-b">
-                      <span>
-                        <i>
-                          Duration
-                        </i>
-                        6h
-                      </span>
-                      <span>
-                        <i>
-                          Fare
-                        </i>
-                        $50
-                      </span>
-                      <span className="tk-bar" aria-hidden="true"></span>
-                    </div>
-                  </Link>
-                  <Link className="tk" href="/courses/detail" aria-hidden="true" tabIndex="-1">
-                    <div className="tk-a">
-                      <div className="tk-row">
-                        <span className="tk-code">
-                          POF-102
-                        </span>
-                        <span className="tk-cat" style={{ "background": "#FFB3C2" }}>
-                          Proof of funds
-                        </span>
-                      </div>
-                      <span className="tk-t">
-                        How Proof of Fund Works – Masterclass
-                      </span>
-                    </div>
-                    <div className="tk-b">
-                      <span>
-                        <i>
-                          Duration
-                        </i>
-                        30h
-                      </span>
-                      <span>
-                        <i>
-                          Fare
-                        </i>
-                        $5
-                      </span>
-                      <span className="tk-bar" aria-hidden="true"></span>
-                    </div>
-                  </Link>
-                  <Link className="tk" href="/courses/detail" aria-hidden="true" tabIndex="-1">
-                    <div className="tk-a">
-                      <div className="tk-row">
-                        <span className="tk-code">
-                          JPA-201
-                        </span>
-                        <span className="tk-cat" style={{ "background": "#A9C1F5" }}>
-                          Japa collection
-                        </span>
-                      </div>
-                      <span className="tk-t">
-                        Flymatas Japa Companion Masterclass: Your Complete Guide to Smart Relocation
-                      </span>
-                    </div>
-                    <div className="tk-b">
-                      <span>
-                        <i>
-                          Duration
-                        </i>
-                        4h 10m
-                      </span>
-                      <span>
-                        <i>
-                          Fare
-                        </i>
-                        $3.50
-                      </span>
-                      <span className="tk-bar" aria-hidden="true"></span>
-                    </div>
-                  </Link>
-                  <Link className="tk" href="/courses/detail" aria-hidden="true" tabIndex="-1">
-                    <div className="tk-a">
-                      <div className="tk-row">
-                        <span className="tk-code">
-                          JPA-202
-                        </span>
-                        <span className="tk-cat" style={{ "background": "#A9C1F5" }}>
-                          Japa collection
-                        </span>
-                      </div>
-                      <span className="tk-t">
-                        Mastering the Means of Japa: Smooth Relocation for Medical and Health Workers
-                      </span>
-                    </div>
-                    <div className="tk-b">
-                      <span>
-                        <i>
-                          Duration
-                        </i>
-                        1h 10m
-                      </span>
-                      <span>
-                        <i>
-                          Fare
-                        </i>
-                        $4
-                      </span>
-                      <span className="tk-bar" aria-hidden="true"></span>
-                    </div>
-                  </Link>
-                  <Link className="tk" href="/courses/detail" aria-hidden="true" tabIndex="-1">
-                    <div className="tk-a">
-                      <div className="tk-row">
-                        <span className="tk-code">
-                          CAB-301
-                        </span>
-                        <span className="tk-cat" style={{ "background": "#F8D27A" }}>
-                          Travel careers
-                        </span>
-                      </div>
-                      <span className="tk-t">
-                        Air Hostess Training
-                      </span>
-                    </div>
-                    <div className="tk-b">
-                      <span>
-                        <i>
-                          Duration
-                        </i>
-                        [DURATION]
-                      </span>
-                      <span>
-                        <i>
-                          Fare
-                        </i>
-                        $28
-                      </span>
-                      <span className="tk-bar" aria-hidden="true"></span>
-                    </div>
-                  </Link>
-                  <Link className="tk" href="/courses/detail" aria-hidden="true" tabIndex="-1">
-                    <div className="tk-a">
-                      <div className="tk-row">
-                        <span className="tk-code">
-                          VFF-302
-                        </span>
-                        <span className="tk-cat" style={{ "background": "#F8D27A" }}>
-                          Travel careers
-                        </span>
-                      </div>
-                      <span className="tk-t">
-                        Visa Application and Form Filling Training
-                      </span>
-                    </div>
-                    <div className="tk-b">
-                      <span>
-                        <i>
-                          Duration
-                        </i>
-                        10h
-                      </span>
-                      <span>
-                        <i>
-                          Fare
-                        </i>
-                        [PRICE]
-                      </span>
-                      <span className="tk-bar" aria-hidden="true"></span>
-                    </div>
-                  </Link>
-                  <Link className="tk" href="/courses/detail" aria-hidden="true" tabIndex="-1">
-                    <div className="tk-a">
-                      <div className="tk-row">
-                        <span className="tk-code">
-                          TKT-303
-                        </span>
-                        <span className="tk-cat" style={{ "background": "#F8D27A" }}>
-                          Travel careers
-                        </span>
-                      </div>
-                      <span className="tk-t">
-                        Flight Ticket Reservation Training
-                      </span>
-                    </div>
-                    <div className="tk-b">
-                      <span>
-                        <i>
-                          Duration
-                        </i>
-                        [DURATION]
-                      </span>
-                      <span>
-                        <i>
-                          Fare
-                        </i>
-                        [PRICE]
-                      </span>
-                      <span className="tk-bar" aria-hidden="true"></span>
-                    </div>
-                  </Link>
-                  <Link className="tk" href="/courses/detail" aria-hidden="true" tabIndex="-1">
-                    <div className="tk-a">
-                      <div className="tk-row">
-                        <span className="tk-code">
-                          DST-304
-                        </span>
-                        <span className="tk-cat" style={{ "background": "#F8D27A" }}>
-                          Travel careers
-                        </span>
-                      </div>
-                      <span className="tk-t">
-                        Destination Specialist
-                      </span>
-                    </div>
-                    <div className="tk-b">
-                      <span>
-                        <i>
-                          Duration
-                        </i>
-                        [DURATION]
-                      </span>
-                      <span>
-                        <i>
-                          Fare
-                        </i>
-                        [PRICE]
-                      </span>
-                      <span className="tk-bar" aria-hidden="true"></span>
-                    </div>
-                  </Link>
-                  <Link className="tk" href="/courses/detail" aria-hidden="true" tabIndex="-1">
-                    <div className="tk-a">
-                      <div className="tk-row">
-                        <span className="tk-code">
-                          TOP-305
-                        </span>
-                        <span className="tk-cat" style={{ "background": "#F8D27A" }}>
-                          Travel careers
-                        </span>
-                      </div>
-                      <span className="tk-t">
-                        Tour Operator Excellence
-                      </span>
-                    </div>
-                    <div className="tk-b">
-                      <span>
-                        <i>
-                          Duration
-                        </i>
-                        10h
-                      </span>
-                      <span>
-                        <i>
-                          Fare
-                        </i>
-                        [PRICE]
-                      </span>
-                      <span className="tk-bar" aria-hidden="true"></span>
-                    </div>
-                  </Link>
-                  <Link className="tk" href="/courses/detail" aria-hidden="true" tabIndex="-1">
-                    <div className="tk-a">
-                      <div className="tk-row">
-                        <span className="tk-code">
-                          TAM-306
-                        </span>
-                        <span className="tk-cat" style={{ "background": "#F8D27A" }}>
-                          Travel careers
-                        </span>
-                      </div>
-                      <span className="tk-t">
-                        Travel Agency Management
-                      </span>
-                    </div>
-                    <div className="tk-b">
-                      <span>
-                        <i>
-                          Duration
-                        </i>
-                        12 weeks
-                      </span>
-                      <span>
-                        <i>
-                          Fare
-                        </i>
-                        [PRICE]
-                      </span>
-                      <span className="tk-bar" aria-hidden="true"></span>
-                    </div>
-                  </Link>
+                    </Link>
+                  ))}
                 </div>
               </div>
             </div>
@@ -838,7 +275,7 @@ export default function MainScreen(props) {
             {(v.list || []).map((c, __i6) => (
               <Fragment key={__i6}>
                 {" "}
-                <Link href="/courses/detail" className="ccard" aria-label={`${c.title}, ${c.dur}, ${c.price}`}>
+                <Link href={c.href || "/courses/detail"} className="ccard" aria-label={`${c.title}, ${c.dur}, ${c.price}`}>
                   <div className="ccard-top" style={{ "background": c.tint }}>
                     <div className="ccard-row">
                       <span className="ccard-code">
@@ -1075,7 +512,8 @@ export default function MainScreen(props) {
                 Apply as an instructor
               </Link>
             </div>
-            <form className="hm-box" aria-label="Newsletter" onSubmit={(e) => e.preventDefault()}>
+            <form className="hm-box" aria-label="Newsletter" action={nlAction}>
+              <input type="hidden" name="source" value="home" />
               <h3>
                 Get course updates
               </h3>
@@ -1086,11 +524,12 @@ export default function MainScreen(props) {
                 <label htmlFor="v-nl" style={{ "position": "absolute", "width": "1px", "height": "1px", "overflow": "hidden", "clip": "rect(0 0 0 0)" }}>
                   Email address
                 </label>
-                <input id="v-nl" className="input" type="email" placeholder="you@email.com" autoComplete="email" />
-                <button type="submit" className="btn btn-cyan">
-                  Subscribe
+                <input id="v-nl" name="email" className="input" type="email" placeholder="you@email.com" autoComplete="email" required />
+                <button type="submit" className="btn btn-cyan" disabled={nlBusy}>
+                  {nlBusy ? '…' : 'Subscribe'}
                 </button>
               </div>
+              <FormNote state={nlState} style={{ "marginTop": "10px" }} />
             </form>
           </div>
         </section>
@@ -1110,13 +549,13 @@ export default function MainScreen(props) {
                 <Link href="/courses" style={{ "color": "var(--fg)" }}>
                   All courses
                 </Link>
-                <Link href="/login" style={{ "color": "var(--fg)" }}>
+                <Link href="/login?tab=student" style={{ "color": "var(--fg)" }}>
                   Student registration
                 </Link>
-                <Link href="/login" style={{ "color": "var(--fg)" }}>
+                <Link href="/login?tab=instructor" style={{ "color": "var(--fg)" }}>
                   Become an instructor
                 </Link>
-                <Link href="/checkout" style={{ "color": "var(--fg)" }}>
+                <Link href="/blog" style={{ "color": "var(--fg)" }}>
                   How to buy a course
                 </Link>
                 <Link href="/verify" style={{ "color": "var(--fg)" }}>

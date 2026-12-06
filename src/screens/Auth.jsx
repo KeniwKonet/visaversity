@@ -53,7 +53,7 @@ export default function AuthScreen(props) {
             </Link>
             <div style={{ "display": "flex", "flexDirection": "column", "gap": "18px", "maxWidth": "520px" }}>
               <span className="mono" style={{ "color": "var(--ink)" }}>
-                Cleared for boarding
+                Welcome
               </span>
               <h1 className="h hero-h" style={{ "fontSize": "76px" }}>
                 {"Learn anything from "}

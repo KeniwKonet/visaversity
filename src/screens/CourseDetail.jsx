@@ -17,7 +17,7 @@ class Logic {
   renderVals() {
     const s = this.state;
     const v = (() => {
-    const M = [["M1", "Understanding visas: types, purposes and decisions", [["How embassies decide", "12m"], ["Visitor, student, work and residency visas", "18m"], ["Common reasons for refusal", "15m"], ["Quiz: visa basics", "5m"]]], ["M2", "Building your document file", [["The core document checklist", "20m"], ["Ties to home: proving you will return", "16m"], ["Travel history and itineraries", "14m"]]], ["M3", "Proof of funds and financial documents", [["What a strong bank statement looks like", "22m"], ["Sponsors and supporting letters", "15m"], ["Red flags to avoid", "12m"]]], ["M4", "Filling application forms without mistakes", [["Reading the form line by line", "20m"], ["Consistency across documents", "14m"], ["Practice: a full sample form", "30m"]]], ["M5", "Appointments, biometrics and interviews", [["Booking the earliest appointment", "10m"], ["What happens at the visa centre", "12m"], ["Mock interview questions", "18m"]]], ["M6", "After submission: tracking, refusals and reapplying", [["Tracking your application", "8m"], ["Reading a refusal letter", "14m"]]]]; const C = [{"id": "vis", "code": "VIS-101", "title": "Visa Application and Documentation Masterclass", "cat": "visa", "catL": "Visa", "level": "All levels", "dur": "6h", "price": "$50", "was": "$55", "off": "−9%", "learners": "—", "bar": "#2CCBF5", "hasWas": true, "cert": false}, {"id": "pof", "code": "POF-102", "title": "How Proof of Fund Works – Masterclass", "cat": "pof", "catL": "Proof of funds", "level": "Beginner", "dur": "30h", "price": "$5", "was": "$8", "off": "−37%", "bar": "#FD6886", "hasWas": true, "cert": false}, {"id": "jpa1", "code": "JPA-201", "title": "Flymatas Japa Companion Masterclass: Your Complete Guide to Smart Relocation", "cat": "japa", "catL": "Japa collection", "level": "All levels", "dur": "4h 10m", "price": "$3.50", "was": "$6", "off": "−42%", "bar": "#255BD9", "hasWas": true, "cert": false}, {"id": "jpa2", "code": "JPA-202", "title": "Mastering the Means of Japa: Smooth Relocation for Medical and Health Workers", "cat": "japa", "catL": "Japa collection", "level": "All levels", "dur": "1h 10m", "price": "$4", "was": "$6", "off": "−33%", "bar": "#255BD9", "hasWas": true, "cert": false}, {"id": "cab", "code": "CAB-301", "title": "Air Hostess Training", "cat": "career", "catL": "Travel careers", "level": "Beginner", "dur": "[DURATION]", "price": "$28", "was": "$30", "off": "−7%", "bar": "#F5B82C", "hasWas": true, "cert": false}, {"id": "vff", "code": "VFF-302", "title": "Visa Application and Form Filling Training", "cat": "career", "catL": "Travel careers", "level": "Beginner", "dur": "10h", "price": "[PRICE]", "was": "", "off": "", "bar": "#F5B82C", "hasWas": false, "cert": false}, {"id": "tkt", "code": "TKT-303", "title": "Flight Ticket Reservation Training", "cat": "career", "catL": "Travel careers", "level": "Beginner", "dur": "[DURATION]", "price": "[PRICE]", "was": "", "off": "", "bar": "#F5B82C", "hasWas": false, "cert": false}, {"id": "dst", "code": "DST-304", "title": "Destination Specialist", "cat": "career", "catL": "Travel careers", "level": "Beginner", "dur": "[DURATION]", "price": "[PRICE]", "was": "", "off": "", "bar": "#F5B82C", "hasWas": false, "cert": false}, {"id": "top", "code": "TOP-305", "title": "Tour Operator Excellence", "cat": "career", "catL": "Travel careers", "level": "Beginner", "dur": "10h", "price": "[PRICE]", "was": "", "off": "", "bar": "#F5B82C", "hasWas": false, "cert": false}, {"id": "tam", "code": "TAM-306", "title": "Travel Agency Management", "cat": "career", "catL": "Travel careers", "level": "Beginner", "dur": "12 weeks", "price": "[PRICE]", "was": "", "off": "", "cert": true, "bar": "#F5B82C", "hasWas": false}];
+    const M = [["M1", "Understanding visas: types, purposes and decisions", [["How embassies decide", "12m"], ["Visitor, student, work and residency visas", "18m"], ["Common reasons for refusal", "15m"], ["Quiz: visa basics", "5m"]]], ["M2", "Building your document file", [["The core document checklist", "20m"], ["Ties to home: proving you will return", "16m"], ["Travel history and itineraries", "14m"]]], ["M3", "Proof of funds and financial documents", [["What a strong bank statement looks like", "22m"], ["Sponsors and supporting letters", "15m"], ["Red flags to avoid", "12m"]]], ["M4", "Filling application forms without mistakes", [["Reading the form line by line", "20m"], ["Consistency across documents", "14m"], ["Practice: a full sample form", "30m"]]], ["M5", "Appointments, biometrics and interviews", [["Booking the earliest appointment", "10m"], ["What happens at the visa centre", "12m"], ["Mock interview questions", "18m"]]], ["M6", "After submission: tracking, refusals and reapplying", [["Tracking your application", "8m"], ["Reading a refusal letter", "14m"]]]]; const C = [{"id": "vis", "code": "VIS-101", "title": "Visa Application and Documentation Masterclass", "cat": "visa", "catL": "Visa", "level": "All levels", "dur": "6h", "price": "$50", "was": "$55", "off": "−9%", "learners": "—", "tint": "#E7F0FF", "icon": "M4 4h12l4 4v12H4zM8 10h8M8 14h8M8 18h5", "bar": "#2CCBF5", "hasWas": true, "cert": false}, {"id": "pof", "code": "POF-102", "title": "How Proof of Fund Works – Masterclass", "cat": "pof", "catL": "Proof of funds", "level": "Beginner", "dur": "30h", "price": "$5", "was": "$8", "off": "−37%", "tint": "#FFE9EE", "icon": "M3 7h18v10H3zM12 9.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5M6 10v4M18 10v4", "bar": "#FD6886", "hasWas": true, "cert": false}, {"id": "jpa1", "code": "JPA-201", "title": "Flymatas Japa Companion Masterclass: Your Complete Guide to Smart Relocation", "cat": "japa", "catL": "Japa collection", "level": "All levels", "dur": "4h 10m", "price": "$3.50", "was": "$6", "off": "−42%", "tint": "#ECEBFF", "icon": "M2 16l20-8-7 12-3-5-5 3zM12 15l3-6", "bar": "#255BD9", "hasWas": true, "cert": false}, {"id": "jpa2", "code": "JPA-202", "title": "Mastering the Means of Japa: Smooth Relocation for Medical and Health Workers", "cat": "japa", "catL": "Japa collection", "level": "All levels", "dur": "1h 10m", "price": "$4", "was": "$6", "off": "−33%", "tint": "#ECEBFF", "icon": "M2 16l20-8-7 12-3-5-5 3zM12 15l3-6", "bar": "#255BD9", "hasWas": true, "cert": false}, {"id": "cab", "code": "CAB-301", "title": "Air Hostess Training", "cat": "career", "catL": "Travel careers", "level": "Beginner", "dur": "[DURATION]", "price": "$28", "was": "$30", "off": "−7%", "tint": "#FFF2D9", "icon": "M4 8h16v11H4zM9 8V5h6v3M4 13h16", "bar": "#F5B82C", "hasWas": true, "cert": false}, {"id": "vff", "code": "VFF-302", "title": "Visa Application and Form Filling Training", "cat": "career", "catL": "Travel careers", "level": "Beginner", "dur": "10h", "price": "[PRICE]", "was": "", "off": "", "tint": "#FFF2D9", "icon": "M4 8h16v11H4zM9 8V5h6v3M4 13h16", "bar": "#F5B82C", "hasWas": false, "cert": false}, {"id": "tkt", "code": "TKT-303", "title": "Flight Ticket Reservation Training", "cat": "career", "catL": "Travel careers", "level": "Beginner", "dur": "[DURATION]", "price": "[PRICE]", "was": "", "off": "", "tint": "#FFF2D9", "icon": "M4 8h16v11H4zM9 8V5h6v3M4 13h16", "bar": "#F5B82C", "hasWas": false, "cert": false}, {"id": "dst", "code": "DST-304", "title": "Destination Specialist", "cat": "career", "catL": "Travel careers", "level": "Beginner", "dur": "[DURATION]", "price": "[PRICE]", "was": "", "off": "", "tint": "#FFF2D9", "icon": "M4 8h16v11H4zM9 8V5h6v3M4 13h16", "bar": "#F5B82C", "hasWas": false, "cert": false}, {"id": "top", "code": "TOP-305", "title": "Tour Operator Excellence", "cat": "career", "catL": "Travel careers", "level": "Beginner", "dur": "10h", "price": "[PRICE]", "was": "", "off": "", "tint": "#FFF2D9", "icon": "M4 8h16v11H4zM9 8V5h6v3M4 13h16", "bar": "#F5B82C", "hasWas": false, "cert": false}, {"id": "tam", "code": "TAM-306", "title": "Travel Agency Management", "cat": "career", "catL": "Travel careers", "level": "Beginner", "dur": "12 weeks", "price": "[PRICE]", "was": "", "off": "", "cert": true, "tint": "#FFF2D9", "icon": "M4 8h16v11H4zM9 8V5h6v3M4 13h16", "bar": "#F5B82C", "hasWas": false}];
     const mods = M.map(([code, t, ls], i) => ({ code, t, n: ls.length, lessons: ls.map(([t, d]) => ({ t, d })), open: s.mod === i, exp: s.mod === i ? 'true' : 'false', sign: s.mod === i ? '−' : '+', toggle: () => this.setState({ mod: s.mod === i ? -1 : i }) }));
     return { mods, related: C.filter(c => c.cat === 'pof' || c.id === 'vff').slice(0, 2), learn: [
       'Choose the right visa type for your purpose', 'Build a complete, consistent document file', 'Prepare proof of funds that makes sense',
@@ -37,117 +37,120 @@ export default function CourseDetailScreen(props) {
       <div className="th" data-theme={v.theme} style={{ "width": "100%", "overflowX": "hidden", "background": "var(--bg)", "color": "var(--fg)", "minHeight": "100vh" }}>
         <section className="sky stars" style={{ "paddingBottom": "56px" }}>
           <div className="hud" aria-hidden="true" style={{ "position": "absolute", "inset": "0", "opacity": ".5" }}></div>
-          <header className="wrap" style={{ "position": "relative", "zIndex": "6", "display": "flex", "alignItems": "center", "justifyContent": "space-between", "gap": "14px", "paddingTop": "18px", "paddingBottom": "18px", "flexWrap": "wrap" }}>
-            <Link href="/" aria-label="Flymatas Aviation Varsity home" style={{ "display": "flex" }}>
-              <img src="/assets/varsity-logo-white.png" alt="Flymatas Aviation Varsity" style={{ "height": "44px", "width": "auto", "display": "block" }} />
-            </Link>
-            <nav className="desk" aria-label="Main" style={{ "gap": "2px", "alignItems": "center", "padding": "6px", "borderRadius": "999px", "background": "#FDFDFA" }}>
-              <Link className="navlink" href="/">
-                Home
+          <header className="site-head" style={{ "position": "relative", "zIndex": "6" }}>
+            <div className="wrap" style={{ "display": "flex", "alignItems": "center", "justifyContent": "space-between", "gap": "14px", "minHeight": "72px" }}>
+              <Link href="/" aria-label="Flymatas Aviation Varsity home" style={{ "display": "flex" }}>
+                <img className="logo-d" src="/assets/varsity-logo-white.png" alt="Flymatas Aviation Varsity" style={{ "height": "40px", "width": "auto" }} />
+                <img className="logo-l" src="/assets/varsity-logo-color.png" alt="Flymatas Aviation Varsity" style={{ "height": "40px", "width": "auto" }} />
               </Link>
-              <Link className="navlink" href="/courses" aria-current="page">
-                Courses
-              </Link>
-              <Link className="navlink" href="/about">
-                About
-              </Link>
-              <Link className="navlink" href="/blog">
-                Blog
-              </Link>
-              <Link className="navlink" href="/verify">
-                Verify
-              </Link>
-              <Link className="navlink" href="/contact">
-                Contact
-              </Link>
-            </nav>
-            <div className="desk" style={{ "gap": "8px", "alignItems": "center" }}>
-              <button type="button" className="themebtn" aria-label={v.themeLabel} onClick={v.toggleTheme}>
-                {v.isLight ? (
-                  <>
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                      <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path>
-                    </svg>
-                  </>
-                ) : null}
-                {v.isDark ? (
-                  <>
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
-                      <path d="M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10zM12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"></path>
-                    </svg>
-                  </>
-                ) : null}
-              </button>
-              {" "}
-              <Link className="themebtn" href="/checkout" aria-label="Cart, 1 item" style={{ "position": "relative", "textDecoration": "none" }}>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <path d="M3 4h2l2.5 11h11L21 7H6.5M9 20a1 1 0 1 0 0-.01M18 20a1 1 0 1 0 0-.01"></path>
-                </svg>
-                <span style={{ "position": "absolute", "top": "-4px", "right": "-4px", "background": "#FD6886", "color": "#0C0D11", "borderRadius": "999px", "minWidth": "20px", "height": "20px", "display": "grid", "placeItems": "center", "font": "700 10px 'Outfit', sans-serif" }}>
-                  1
-                </span>
-              </Link>
-              {" "}
-              <Link className="btn btn-ghost" href="/login">
-                Log in
-              </Link>
-              {" "}
-              <Link className="btn btn-cyan" href="/login">
-                Start learning
-              </Link>
-            </div>
-            <div className="mob" style={{ "gap": "8px", "alignItems": "center" }}>
-              <button type="button" className="themebtn" aria-label={v.themeLabel} onClick={v.toggleTheme}>
-                {v.isLight ? (
-                  <>
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                      <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path>
-                    </svg>
-                  </>
-                ) : null}
-                {v.isDark ? (
-                  <>
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
-                      <path d="M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10zM12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"></path>
-                    </svg>
-                  </>
-                ) : null}
-              </button>
-              <details className="mnav">
-                <summary className="themebtn" aria-label="Menu">
+              <nav className="desk" aria-label="Main" style={{ "gap": "2px", "alignItems": "stretch" }}>
+                <Link className="navlink" href="/">
+                  Home
+                </Link>
+                <Link className="navlink" href="/courses" aria-current="page">
+                  Courses
+                </Link>
+                <Link className="navlink" href="/about">
+                  About
+                </Link>
+                <Link className="navlink" href="/blog">
+                  Blog
+                </Link>
+                <Link className="navlink" href="/verify">
+                  Verify
+                </Link>
+                <Link className="navlink" href="/contact">
+                  Contact
+                </Link>
+              </nav>
+              <div className="desk" style={{ "gap": "8px", "alignItems": "center" }}>
+                <button type="button" className="themebtn" aria-label={v.themeLabel} onClick={v.toggleTheme}>
+                  {v.isLight ? (
+                    <>
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                        <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path>
+                      </svg>
+                    </>
+                  ) : null}
+                  {v.isDark ? (
+                    <>
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                        <path d="M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10zM12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"></path>
+                      </svg>
+                    </>
+                  ) : null}
+                </button>
+                {" "}
+                <Link className="themebtn" href="/checkout" aria-label="Cart, 1 item" style={{ "position": "relative", "textDecoration": "none" }}>
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <path d="M4 7h16M4 12h16M4 17h16"></path>
+                    <path d="M3 4h2l2.5 11h11L21 7H6.5M9 20a1 1 0 1 0 0-.01M18 20a1 1 0 1 0 0-.01"></path>
                   </svg>
-                </summary>
-                <nav className="mnav-panel" aria-label="Mobile">
-                  <Link className="navlink" href="/">
-                    Home
-                  </Link>
-                  <Link className="navlink" href="/courses" aria-current="page">
-                    Courses
-                  </Link>
-                  <Link className="navlink" href="/about">
-                    About
-                  </Link>
-                  <Link className="navlink" href="/blog">
-                    Blog
-                  </Link>
-                  <Link className="navlink" href="/verify">
-                    Verify
-                  </Link>
-                  <Link className="navlink" href="/contact">
-                    Contact
-                  </Link>
-                  <div className="mnav-cta">
-                    <Link className="btn btn-ghost" href="/login">
-                      Log in
+                  <span style={{ "position": "absolute", "top": "-4px", "right": "-4px", "background": "#FD6886", "color": "#0C0D11", "borderRadius": "999px", "minWidth": "20px", "height": "20px", "display": "grid", "placeItems": "center", "font": "700 10px 'Outfit', sans-serif" }}>
+                    1
+                  </span>
+                </Link>
+                {" "}
+                <Link className="btn btn-ghost" href="/login">
+                  Log in
+                </Link>
+                {" "}
+                <Link className="btn btn-cyan" href="/login">
+                  Sign up
+                </Link>
+              </div>
+              <div className="mob" style={{ "gap": "8px", "alignItems": "center" }}>
+                <button type="button" className="themebtn" aria-label={v.themeLabel} onClick={v.toggleTheme}>
+                  {v.isLight ? (
+                    <>
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                        <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path>
+                      </svg>
+                    </>
+                  ) : null}
+                  {v.isDark ? (
+                    <>
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                        <path d="M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10zM12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"></path>
+                      </svg>
+                    </>
+                  ) : null}
+                </button>
+                <details className="mnav">
+                  <summary className="themebtn" aria-label="Menu">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <path d="M4 7h16M4 12h16M4 17h16"></path>
+                    </svg>
+                  </summary>
+                  <nav className="mnav-panel" aria-label="Mobile">
+                    <Link className="navlink" href="/">
+                      Home
                     </Link>
-                    <Link className="btn btn-cyan" href="/login">
-                      Start learning
+                    <Link className="navlink" href="/courses" aria-current="page">
+                      Courses
                     </Link>
-                  </div>
-                </nav>
-              </details>
+                    <Link className="navlink" href="/about">
+                      About
+                    </Link>
+                    <Link className="navlink" href="/blog">
+                      Blog
+                    </Link>
+                    <Link className="navlink" href="/verify">
+                      Verify
+                    </Link>
+                    <Link className="navlink" href="/contact">
+                      Contact
+                    </Link>
+                    <div className="mnav-cta">
+                      <Link className="btn btn-ghost" href="/login">
+                        Log in
+                      </Link>
+                      <Link className="btn btn-cyan" href="/login">
+                        Sign up
+                      </Link>
+                    </div>
+                  </nav>
+                </details>
+              </div>
             </div>
           </header>
           <div className="wrap" style={{ "position": "relative", "zIndex": "4", "paddingTop": "36px" }}>
@@ -167,7 +170,7 @@ export default function CourseDetailScreen(props) {
                 VIS-101
               </span>
               <span className="mono muted">
-                Visa · All levels · 6h flight time
+                Visa · All levels · 6 hours
               </span>
             </div>
             <h1 className="h hero-h" style={{ "fontSize": "72px", "maxWidth": "900px" }}>
@@ -206,7 +209,7 @@ export default function CourseDetailScreen(props) {
               <div>
                 <div style={{ "display": "flex", "justifyContent": "space-between", "alignItems": "flex-end", "marginBottom": "14px" }}>
                   <h2 className="h" style={{ "fontSize": "32px" }}>
-                    Flight plan
+                    Course content
                   </h2>
                   <span className="mono muted">
                     6 modules · 21 lessons · 6h
@@ -275,7 +278,7 @@ export default function CourseDetailScreen(props) {
             <aside className="side">
               <div className="panel" style={{ "padding": "26px", "display": "flex", "flexDirection": "column", "gap": "16px", "position": "sticky", "top": "20px", "boxShadow": "0 0 0 1px rgba(44,203,245,.25), 0 30px 60px rgba(0,0,0,.4)" }}>
                 <span className="mono" style={{ "color": "var(--ink)" }}>
-                  Boarding now
+                  Enrol today
                 </span>
                 <div style={{ "display": "flex", "alignItems": "baseline", "gap": "12px" }}>
                   <span className="h" style={{ "fontSize": "56px" }}>
@@ -329,57 +332,44 @@ export default function CourseDetailScreen(props) {
         </section>
         <section className="wrap" style={{ "paddingTop": "72px" }}>
           <h2 className="h" style={{ "fontSize": "40px", "marginBottom": "20px" }}>
-            {"Connecting "}
-            <em className="acc">
-              flights
-            </em>
+            Related courses
           </h2>
-          <div style={{ "display": "flex", "flexDirection": "column", "gap": "12px" }}>
+          <div className="cgrid">
             {(v.related || []).map((c, __i6) => (
               <Fragment key={__i6}>
                 {" "}
-                <Link href="/courses/detail" className="strip lift" aria-label={c.title}>
-                  {" "}
-                  <span aria-hidden="true" style={{ "position": "absolute", "left": "0", "top": "0", "bottom": "0", "width": "8px", "background": c.bar }}></span>
-                  <div style={{ "paddingLeft": "26px", "display": "flex", "flexDirection": "column", "justifyContent": "center", "gap": "4px" }}>
-                    <span className="mono" style={{ "fontSize": "10px", "color": "#4B5B8C" }}>
-                      CALLSIGN
+                <Link href="/courses/detail" className="ccard lift" aria-label={c.title}>
+                  <div className="ccard-top" style={{ "background": c.tint }}>
+                    <span className="ccard-ic" aria-hidden="true">
+                      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                        <path d={c.icon}></path>
+                      </svg>
                     </span>
-                    <span style={{ "font": "700 17px 'Martian Mono', monospace", "letterSpacing": "-.03em", "whiteSpace": "nowrap" }}>
-                      {c.code}
+                    <span style={{ "font": "600 13px 'Outfit', sans-serif", "color": "#3A4256" }}>
+                      {c.catL}
                     </span>
                   </div>
-                  <div className="cell" style={{ "display": "flex", "flexDirection": "column", "justifyContent": "center", "gap": "6px" }}>
-                    <span className="mono" style={{ "fontSize": "10px", "color": "#4B5B8C" }}>
-                      {c.catL}{" · "}{c.level}
-                    </span>
-                    <span style={{ "font": "700 19px 'Outfit', sans-serif", "lineHeight": "1.25" }}>
+                  <div className="ccard-body">
+                    <h3 className="ccard-t">
                       {c.title}
+                    </h3>
+                    <span className="ccard-meta">
+                      Flymatas Varsity faculty
                     </span>
-                  </div>
-                  <div className="cell hide-sm" style={{ "display": "flex", "flexDirection": "column", "justifyContent": "center", "gap": "6px" }}>
-                    <span className="mono" style={{ "fontSize": "10px", "color": "#4B5B8C" }}>
-                      FLIGHT TIME
+                    {" "}
+                    <span className="ccard-meta">
+                      {c.dur}{" · "}{c.level}
                     </span>
-                    <span style={{ "font": "600 17px 'Outfit', sans-serif" }}>
-                      {c.dur}
-                    </span>
-                  </div>
-                  <div className="cell hide-sm" style={{ "display": "flex", "flexDirection": "column", "justifyContent": "center", "alignItems": "flex-end", "gap": "4px", "background": "#E3EEFF" }}>
-                    {c.hasWas ? (
-                      <>
-                        <span style={{ "display": "flex", "gap": "8px", "alignItems": "center" }}>
-                          <span className="mono" style={{ "fontSize": "10px", "background": "#FD6886", "color": "#060B1F", "padding": "3px 6px", "borderRadius": "6px" }}>
-                            {c.off}
-                          </span>
-                          <s style={{ "color": "#4B5B8C", "fontSize": "14px" }}>
+                    {" "}
+                    <span className="ccard-price">
+                      {c.price}
+                      {c.hasWas ? (
+                        <>
+                          <s>
                             {c.was}
                           </s>
-                        </span>
-                      </>
-                    ) : null}
-                    <span style={{ "font": "800 24px 'Outfit', sans-serif" }}>
-                      {c.price}
+                        </>
+                      ) : null}
                     </span>
                   </div>
                 </Link>
@@ -388,7 +378,7 @@ export default function CourseDetailScreen(props) {
             ))}
           </div>
         </section>
-        <footer id="contact" style={{ "margin": "96px 14px 14px", "borderRadius": "36px", "background": "#0C0D12", "--bg": "#0C0D11", "--card": "#1A1B21", "--sunk": "#24252C", "--fg": "#FDFDFA", "--mut": "#A3A7B5", "--line": "rgba(255,255,255,.14)", "--ink": "#2CCBF5", "color": "var(--fg)" }}>
+        <footer id="contact" style={{ "margin": "96px 0 0", "borderRadius": "0", "background": "#0E1428", "--bg": "#0C0D11", "--card": "#1A1B21", "--sunk": "#24252C", "--fg": "#FDFDFA", "--mut": "#A3A7B5", "--line": "rgba(255,255,255,.14)", "--ink": "#2CCBF5", "color": "var(--fg)" }}>
           <div className="wrap" style={{ "paddingTop": "64px", "paddingBottom": "40px", "display": "flex", "flexDirection": "column", "gap": "44px" }}>
             <div className="g4" style={{ "gap": "32px" }}>
               <div style={{ "display": "flex", "flexDirection": "column", "gap": "14px" }}>

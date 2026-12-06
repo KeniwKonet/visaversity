@@ -35,117 +35,120 @@ export default function DashboardScreen(props) {
       <div className="th" data-theme={v.theme} style={{ "width": "100%", "overflowX": "hidden", "background": "var(--bg)", "color": "var(--fg)", "minHeight": "100vh" }}>
         <section className="sky stars" style={{ "paddingBottom": "48px" }}>
           <div className="hud" aria-hidden="true" style={{ "position": "absolute", "inset": "0", "opacity": ".5" }}></div>
-          <header className="wrap" style={{ "position": "relative", "zIndex": "6", "display": "flex", "alignItems": "center", "justifyContent": "space-between", "gap": "14px", "paddingTop": "18px", "paddingBottom": "18px", "flexWrap": "wrap" }}>
-            <Link href="/" aria-label="Flymatas Aviation Varsity home" style={{ "display": "flex" }}>
-              <img src="/assets/varsity-logo-white.png" alt="Flymatas Aviation Varsity" style={{ "height": "44px", "width": "auto", "display": "block" }} />
-            </Link>
-            <nav className="desk" aria-label="Main" style={{ "gap": "2px", "alignItems": "center", "padding": "6px", "borderRadius": "999px", "background": "#FDFDFA" }}>
-              <Link className="navlink" href="/">
-                Home
+          <header className="site-head" style={{ "position": "relative", "zIndex": "6" }}>
+            <div className="wrap" style={{ "display": "flex", "alignItems": "center", "justifyContent": "space-between", "gap": "14px", "minHeight": "72px" }}>
+              <Link href="/" aria-label="Flymatas Aviation Varsity home" style={{ "display": "flex" }}>
+                <img className="logo-d" src="/assets/varsity-logo-white.png" alt="Flymatas Aviation Varsity" style={{ "height": "40px", "width": "auto" }} />
+                <img className="logo-l" src="/assets/varsity-logo-color.png" alt="Flymatas Aviation Varsity" style={{ "height": "40px", "width": "auto" }} />
               </Link>
-              <Link className="navlink" href="/courses">
-                Courses
-              </Link>
-              <Link className="navlink" href="/about">
-                About
-              </Link>
-              <Link className="navlink" href="/blog">
-                Blog
-              </Link>
-              <Link className="navlink" href="/verify">
-                Verify
-              </Link>
-              <Link className="navlink" href="/contact">
-                Contact
-              </Link>
-            </nav>
-            <div className="desk" style={{ "gap": "8px", "alignItems": "center" }}>
-              <button type="button" className="themebtn" aria-label={v.themeLabel} onClick={v.toggleTheme}>
-                {v.isLight ? (
-                  <>
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                      <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path>
-                    </svg>
-                  </>
-                ) : null}
-                {v.isDark ? (
-                  <>
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
-                      <path d="M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10zM12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"></path>
-                    </svg>
-                  </>
-                ) : null}
-              </button>
-              {" "}
-              <Link className="themebtn" href="/checkout" aria-label="Cart, 1 item" style={{ "position": "relative", "textDecoration": "none" }}>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <path d="M3 4h2l2.5 11h11L21 7H6.5M9 20a1 1 0 1 0 0-.01M18 20a1 1 0 1 0 0-.01"></path>
-                </svg>
-                <span style={{ "position": "absolute", "top": "-4px", "right": "-4px", "background": "#FD6886", "color": "#0C0D11", "borderRadius": "999px", "minWidth": "20px", "height": "20px", "display": "grid", "placeItems": "center", "font": "700 10px 'Outfit', sans-serif" }}>
-                  1
-                </span>
-              </Link>
-              {" "}
-              <Link className="btn btn-ghost" href="/login">
-                Log in
-              </Link>
-              {" "}
-              <Link className="btn btn-cyan" href="/login">
-                Start learning
-              </Link>
-            </div>
-            <div className="mob" style={{ "gap": "8px", "alignItems": "center" }}>
-              <button type="button" className="themebtn" aria-label={v.themeLabel} onClick={v.toggleTheme}>
-                {v.isLight ? (
-                  <>
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                      <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path>
-                    </svg>
-                  </>
-                ) : null}
-                {v.isDark ? (
-                  <>
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
-                      <path d="M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10zM12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"></path>
-                    </svg>
-                  </>
-                ) : null}
-              </button>
-              <details className="mnav">
-                <summary className="themebtn" aria-label="Menu">
+              <nav className="desk" aria-label="Main" style={{ "gap": "2px", "alignItems": "stretch" }}>
+                <Link className="navlink" href="/">
+                  Home
+                </Link>
+                <Link className="navlink" href="/courses">
+                  Courses
+                </Link>
+                <Link className="navlink" href="/about">
+                  About
+                </Link>
+                <Link className="navlink" href="/blog">
+                  Blog
+                </Link>
+                <Link className="navlink" href="/verify">
+                  Verify
+                </Link>
+                <Link className="navlink" href="/contact">
+                  Contact
+                </Link>
+              </nav>
+              <div className="desk" style={{ "gap": "8px", "alignItems": "center" }}>
+                <button type="button" className="themebtn" aria-label={v.themeLabel} onClick={v.toggleTheme}>
+                  {v.isLight ? (
+                    <>
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                        <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path>
+                      </svg>
+                    </>
+                  ) : null}
+                  {v.isDark ? (
+                    <>
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                        <path d="M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10zM12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"></path>
+                      </svg>
+                    </>
+                  ) : null}
+                </button>
+                {" "}
+                <Link className="themebtn" href="/checkout" aria-label="Cart, 1 item" style={{ "position": "relative", "textDecoration": "none" }}>
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <path d="M4 7h16M4 12h16M4 17h16"></path>
+                    <path d="M3 4h2l2.5 11h11L21 7H6.5M9 20a1 1 0 1 0 0-.01M18 20a1 1 0 1 0 0-.01"></path>
                   </svg>
-                </summary>
-                <nav className="mnav-panel" aria-label="Mobile">
-                  <Link className="navlink" href="/">
-                    Home
-                  </Link>
-                  <Link className="navlink" href="/courses">
-                    Courses
-                  </Link>
-                  <Link className="navlink" href="/about">
-                    About
-                  </Link>
-                  <Link className="navlink" href="/blog">
-                    Blog
-                  </Link>
-                  <Link className="navlink" href="/verify">
-                    Verify
-                  </Link>
-                  <Link className="navlink" href="/contact">
-                    Contact
-                  </Link>
-                  <div className="mnav-cta">
-                    <Link className="btn btn-ghost" href="/login">
-                      Log in
+                  <span style={{ "position": "absolute", "top": "-4px", "right": "-4px", "background": "#FD6886", "color": "#0C0D11", "borderRadius": "999px", "minWidth": "20px", "height": "20px", "display": "grid", "placeItems": "center", "font": "700 10px 'Outfit', sans-serif" }}>
+                    1
+                  </span>
+                </Link>
+                {" "}
+                <Link className="btn btn-ghost" href="/login">
+                  Log in
+                </Link>
+                {" "}
+                <Link className="btn btn-cyan" href="/login">
+                  Sign up
+                </Link>
+              </div>
+              <div className="mob" style={{ "gap": "8px", "alignItems": "center" }}>
+                <button type="button" className="themebtn" aria-label={v.themeLabel} onClick={v.toggleTheme}>
+                  {v.isLight ? (
+                    <>
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                        <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path>
+                      </svg>
+                    </>
+                  ) : null}
+                  {v.isDark ? (
+                    <>
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                        <path d="M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10zM12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"></path>
+                      </svg>
+                    </>
+                  ) : null}
+                </button>
+                <details className="mnav">
+                  <summary className="themebtn" aria-label="Menu">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <path d="M4 7h16M4 12h16M4 17h16"></path>
+                    </svg>
+                  </summary>
+                  <nav className="mnav-panel" aria-label="Mobile">
+                    <Link className="navlink" href="/">
+                      Home
                     </Link>
-                    <Link className="btn btn-cyan" href="/login">
-                      Start learning
+                    <Link className="navlink" href="/courses">
+                      Courses
                     </Link>
-                  </div>
-                </nav>
-              </details>
+                    <Link className="navlink" href="/about">
+                      About
+                    </Link>
+                    <Link className="navlink" href="/blog">
+                      Blog
+                    </Link>
+                    <Link className="navlink" href="/verify">
+                      Verify
+                    </Link>
+                    <Link className="navlink" href="/contact">
+                      Contact
+                    </Link>
+                    <div className="mnav-cta">
+                      <Link className="btn btn-ghost" href="/login">
+                        Log in
+                      </Link>
+                      <Link className="btn btn-cyan" href="/login">
+                        Sign up
+                      </Link>
+                    </div>
+                  </nav>
+                </details>
+              </div>
             </div>
           </header>
           <div className="wrap" style={{ "position": "relative", "zIndex": "4", "paddingTop": "28px", "display": "flex", "flexWrap": "wrap", "justifyContent": "space-between", "alignItems": "flex-end", "gap": "20px" }}>
@@ -182,7 +185,7 @@ export default function DashboardScreen(props) {
                   11h
                 </div>
                 <div className="mono muted">
-                  Flight time
+                  Time learned
                 </div>
               </div>
               <div>
@@ -343,7 +346,7 @@ export default function DashboardScreen(props) {
             </div>
           </div>
         </section>
-        <footer id="contact" style={{ "margin": "96px 14px 14px", "borderRadius": "36px", "background": "#0C0D12", "--bg": "#0C0D11", "--card": "#1A1B21", "--sunk": "#24252C", "--fg": "#FDFDFA", "--mut": "#A3A7B5", "--line": "rgba(255,255,255,.14)", "--ink": "#2CCBF5", "color": "var(--fg)" }}>
+        <footer id="contact" style={{ "margin": "96px 0 0", "borderRadius": "0", "background": "#0E1428", "--bg": "#0C0D11", "--card": "#1A1B21", "--sunk": "#24252C", "--fg": "#FDFDFA", "--mut": "#A3A7B5", "--line": "rgba(255,255,255,.14)", "--ink": "#2CCBF5", "color": "var(--fg)" }}>
           <div className="wrap" style={{ "paddingTop": "64px", "paddingBottom": "40px", "display": "flex", "flexDirection": "column", "gap": "44px" }}>
             <div className="g4" style={{ "gap": "32px" }}>
               <div style={{ "display": "flex", "flexDirection": "column", "gap": "14px" }}>
